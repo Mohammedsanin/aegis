@@ -1,0 +1,72 @@
+{
+ "_doc": "Stage-level gold, hand-written from the source files (images viewed directly for diagrams and scans).",
+ "entity_pairs": {
+  "same": [["P.S.04-A", "PS-04A"], ["PS04A", "PS-04A"], ["IV21", "IV-21"], ["Hydraulic Power Pack", "HPU"],
+           ["HP unit", "HPU"], ["Hydraulic Unit", "HPU"], ["hydraulic pack", "HPU"], ["Aegis Controller", "PLC-03"],
+           ["HCS Controller", "PLC-03"], ["P04", "PS-04"], ["P40", "PS-40"], ["PRESSURE XDCR (field device)", "PS-04A"],
+           ["Terminal Block TB-7", "TB-7"], ["MAIN DISCONNECT Q1", "Q1"], ["Isolation Valve", "IV-21"],
+           ["Pressure Sensor 04A", "PS-04A"], ["Hydraulic Pressure Low", "A17"]],
+  "different": [["PS-04", "PS-04A"], ["PS-04", "PS-40"], ["PS-04A", "PS-40"], ["P04A", "PS-04"], ["P04", "P40"],
+                ["IV-21 SOLENOID", "IV-21"], ["IV-21 VALVE DRIVER", "IV-21"], ["Main Reservoir", "Auxiliary Reservoir"],
+                ["TB-7", "PS-04A"], ["A17", "A18"], ["the unit", "HPU"], ["PS40", "PS04"]]
+ },
+ "edges": {
+  "system_diagram_hydraulic": [["PLC-03", "HPU"], ["PLC-03", "PS-04A"], ["PLC-03", "IV-21"], ["PS-04A", "HPU"],
+                               ["HPU", "IV-21"], ["HPU", "MAIN_RESERVOIR"], ["MAIN_RESERVOIR", "PRESS_CIRCUIT"],
+                               ["IV-21", "PRESS_CIRCUIT"], ["MAIN_RESERVOIR", "AUXILIARY_RESERVOIR"]],
+  "wiring_diagram": [["PLC-03", "TB-7"], ["TB-7", "J-14"], ["TB-7", "J-15"], ["J-14", "PS-04A"], ["J-15", "IV-21/SOLENOID"]],
+  "system_diagram_electrical": [["Q1", "T1"], ["T1", "PLC-03/I/ORACK"], ["T1", "PLC-03/POWER_SUPPLY"],
+                                ["PLC-03/POWER_SUPPLY", "PLC-03/I/ORACK"], ["PLC-03/POWER_SUPPLY", "SENSOR_LOOP_POWER_24_VDC"],
+                                ["PLC-03/I/ORACK", "KA1"], ["PLC-03/I/ORACK", "IV-21/DRIVER_VALVE"]]
+ },
+ "ocr_reference": {
+  "scanned_appendix_calibration": "APPENDIX C — SENSOR CALIBRATION RECORD Aegis Series-7 HCS (scanned from field service binder, uncontrolled copy) Sensor Tag: PS-04A Location: HPU discharge line Calibration Date: 2026-01-09 Technician: R. Okafor Calibration Points Point Reference Reading Result Zero (0%) 0 bar 0.1 bar PASS Mid (50%) 100 bar 99.6 bar PASS Span (100%) 200 bar 199.4 bar PASS Note: this calibration record supersedes the field data sheet used prior to the PS-04 to PS-04A sensor change (see ECN-1042). Span reference target is 200 bar, consistent with the software revision 3.2 operating pressure setpoint. Prior sensor (PS-04) span reference target was 180 bar — for historical comparison only. Do not use the 180 bar figure to evaluate PS-04A. No calibration interval is specified for PS-04A on this form; recalibration frequency should be confirmed against the applicable maintenance schedule, which is not included in this binder. Signature: Date: Page 1 of 1 — scanned copy, quality varies",
+  "screen_03_diagnostics": "AEGIS SERIES-7 HCS — DIAGNOSTICS SW REV 3.2 SENSOR DIAGNOSTICS Tag P.S.04-A Signal Type 4-20 mA Raw Reading 14.8 mA Scaled Value 200.3 bar Calibration Status WITHIN TOLERANCE Last Calibrated 2026-01-09 Firmware Rev. 3.2.1 Note: this screen displays the sensor tag as printed on the physical unit label.",
+  "screen_02_alarms": "AEGIS SERIES-7 HCS — ALARM LIST SW REV 3.2 # TAG DESCRIPTION STATE TIME 1 A17 Hydraulic Pressure Low CLEARED 08:14:02 2 A19 Pressure Sensor Signal Invalid CLEARED 03-11 22:40 3 A17 Hydraulic Pressure Low ACTIVE 08:14:57 4 A18 Hydraulic Pressure High INACTIVE -- Alarm A17 active for 00:00:14 — Shutdown Procedure 4.7 threshold: 00:00:10",
+  "system_diagram_electrical": "Aegis Series-7 HCS — Electrical Schematic (AEG-DWG-E02) Power distribution and interlock wiring MAIN DISCONNECT Q1 CONTROL XFMR T1 480:120V PLC-03 24VDC POWER SUPPLY PLC-03 I/O RACK E-STOP SAFETY RELAY KA1 SENSOR LOOP POWER 24VDC IV-21 VALVE DRIVER TB-7 REF: PRESSURE XDCR LOOP feeds pressure transducer loop (see wiring diagram AEG-DWG-W03)"
+ },
+ "ocr_critical_tokens": {
+  "scanned_appendix_calibration": ["PS-04A", "2026-01-09", "0.1 bar", "99.6 bar", "199.4 bar", "200 bar", "180 bar", "ECN-1042", "No calibration interval is specified for PS-04A"],
+  "screen_03_diagnostics": ["P.S.04-A", "200.3 bar", "3.2.1", "2026-01-09", "14.8 mA"],
+  "screen_02_alarms": ["A17", "A19", "A18", "ACTIVE", "08:14:57", "00:00:14", "00:00:10"],
+  "screen_01_home": ["200", "IV-21", "OPEN", "RESET", "CLOSED", "NORMAL", "PS-04A", "HP unit"],
+  "system_diagram_electrical": ["Q1", "480:120V", "KA1", "TB-7 REF: PRESSURE XDCR LOOP", "AEG-DWG-W03"]
+ },
+ "key_facts": [
+  {"id": "F01", "subject": "HPU", "predicate": "normal_operating_pressure", "value": 200, "min_rev": "3.2", "max_rev": null},
+  {"id": "F02", "subject": "HPU", "predicate": "normal_operating_pressure", "value": 180, "min_rev": null, "max_rev": "3.2"},
+  {"id": "F03", "subject": "A17", "predicate": "alarm_threshold", "value": {"op": "<", "value": 150}},
+  {"id": "F04", "subject": "A18", "predicate": "alarm_threshold", "value": {"op": ">", "value": 220}},
+  {"id": "F05", "subject": "A17", "predicate": "alarm_persistence_action", "value_contains": "'after_seconds': 10"},
+  {"id": "F06", "subject": "PLC-03", "predicate": "reset_prohibition", "value_contains": "'max_bar': 50"},
+  {"id": "F07", "subject": "PS-04A", "predicate": "supersedes", "value": "PS-04", "min_rev": "3.2"},
+  {"id": "F08", "subject": "IV-21", "predicate": "located_at", "value": "Hydraulic Module"},
+  {"id": "F09", "subject": "PS-40", "predicate": "located_at", "value": "Coolant Loop, Skid B"},
+  {"id": "F10", "subject": "PS-04A", "predicate": "requires_firmware", "value": "3.2"},
+  {"id": "F11", "subject": "SW-3.2", "predicate": "release_date", "value": "2025-09-30"},
+  {"id": "F12", "subject": "SW-3.2.1", "predicate": "release_date", "value": "2025-11-18"},
+  {"id": "F13", "subject": "A17", "predicate": "alarm_evaluated_on", "value": "PS-04A", "min_rev": "3.2"},
+  {"id": "F14", "subject": "A17", "predicate": "alarm_evaluated_on", "value": "PS-04", "max_rev": "3.2"},
+  {"id": "F15", "subject": "PS-04->PS-04A", "predicate": "change_introduced_by", "value": "ECN-1042"},
+  {"id": "F16", "subject": "HPU", "predicate": "startup_precondition", "value_contains": "'object': 'IV-21', 'required_state': 'OPEN'", "doc": "operator_manual"},
+  {"id": "F17", "subject": "HPU", "predicate": "observed_pressure", "value": 175, "kind": "observation"},
+  {"id": "F18", "subject": "Q1", "predicate": "supply_rating", "value": "480V"},
+  {"id": "F19", "subject": "PS-04A", "predicate": "calibration_interval", "kind": "absence"},
+  {"id": "F20", "subject": "CONFIG", "predicate": "maps_to", "value_contains": "sensor_ps04a_threshold_bar', 'doc_predicate': 'normal_operating_pressure'"},
+  {"id": "F21", "subject": "Shutdown-Procedure-4.7", "predicate": "procedure_step", "value_contains": "close IV-21"},
+  {"id": "F22", "subject": "AUXILIARY_RESERVOIR", "predicate": "not_covered_in"},
+  {"id": "F23", "subject": "PS-04A", "predicate": "calibration_span_reference", "value": 200},
+  {"id": "F24", "subject": "A17", "predicate": "alarm_indication", "value": "RED"},
+  {"id": "F25", "subject": "HPU", "predicate": "located_at", "value": "Skid A, Bay 2"},
+  {"id": "F26", "subject": "HPU", "predicate": "startup_prohibition", "doc": "operator_manual"},
+  {"id": "F27", "subject": "A17", "predicate": "alarm_possible_cause", "value": "Low hydraulic fluid"},
+  {"id": "F28", "subject": "PS-04A", "predicate": "not_interchangeable_with", "value": "PS-04"}
+ ],
+ "precision_audit": {
+  "_doc": "For these predicates every extracted claim is checked against the full set of values the sources support.",
+  "normal_operating_pressure": {"allowed": [[180, null, "3.2"], [180, "3.0", "3.2"], [200, "3.2", null]], "allow_unscoped_kinds": ["statement", "observation"]},
+  "alarm_threshold": {"allowed": [["A17", "<", 150], ["A18", ">", 220]]},
+  "supersedes": {"allowed": [["PS-04A", "PS-04"]]},
+  "reset_prohibition": {"allowed_max_bar": [50]}
+ }
+}

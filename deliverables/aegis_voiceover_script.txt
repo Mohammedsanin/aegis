@@ -1,0 +1,89 @@
+AEGIS FULL EXPLAINER — VOICE-OVER SCRIPT
+================================================
+
+## Chapter Guide
+
+[ch0_toc] Welcome to the complete guide to Aegis. This video is organized into fifteen chapters, so you can watch straight through or jump to any section. All examples use fictional data for a fictional machine: the Aegis Series-7 hydraulic control system.
+
+## Chapter 1: Why this exists
+
+[ch1_title] Chapter one: Why this exists.
+[ch1_problem] Technical documentation is rarely neat. When engineers, auditors, or operations staff need an answer, the facts are often spread across manuals, engineering change notices, scanned pages, spreadsheets, and field notes. Documents contradict each other, cover different software revisions, or use different names for the same part.
+[ch1_promises] Aegis solves this without guessing. It makes three promises. First, every answer has a source, linking back to the exact page, cell, or diagram. Second, disagreements between documents are shown openly, never hidden or deleted. Third, if the documents do not state an answer, saying not found in documents is allowed.
+
+## Chapter 2: The data set
+
+[ch2_title] Chapter two: The data set.
+[ch2_files] The example package describes the fictional Aegis Series-7 hydraulic control system. It contains twenty documents across eight file types: born-digital PDFs, a scanned PDF, HTML, Excel, Word, PNG images of diagrams and screenshots, JSON, and PowerPoint.
+[ch2_trust] Each document is assigned a trust tier, which simply means how reliable that document is as a source of official facts. The package includes official manuals, engineering change notices, field notes, and an irrelevant reference document. That noise document is a safety data sheet. Because it states it does not describe the equipment, Aegis marks it out of scope, and it contributes no facts.
+
+## Chapter 3: How the knowledge base is built
+
+[ch3_title] Chapter three: How the knowledge base is built.
+[ch3_pipeline] Aegis builds its knowledge base using explicit rules, not artificial intelligence. That means the same twenty documents always produce the exact same output, and every fact records the rule that created it. The pipeline has five layers. First, Document: one record per file, with its trust tier and status. Second, Segment: three hundred twenty-one pieces of evidence. Here, evidence means one addressable passage, table row, or diagram element with its exact location. Third, Entity: forty-nine real-world components with their names. Fourth, Claim: two hundred sixty-six typed facts, each with a revision scope. A claim is a single structured fact extracted from evidence. Fifth, Conflict: five recorded disagreements, which are never deleted.
+[ch3_rules_vs_ocr] Born-digital PDFs, Word, Excel, HTML, JSON, and PowerPoint files are read directly by rules, preserving the exact page, cell, slide, or path. Only scans and images use a text-recognition model called OCR, followed by narrow repair rules.
+
+## Chapter 4: Reading hard files
+
+[ch4_title] Chapter four: Reading hard files.
+[ch4_ocr] Scans often have smudges or skewed text that trip up optical character recognition. On the scanned page in this package, raw OCR had a character error rate of eleven point two percent. Narrow repair rules brought that down to one point five percent. Importantly, Aegis always keeps the raw OCR text so nothing is silently altered.
+[ch4_diagram] Engineering diagrams are read as geometry rather than guessed from captions. Boxes become components, lines become connections, and each line's meaning comes from the legend colour. If a line crosses another area without touching a box, Aegis records it as not connected.
+
+## Chapter 5: Names and identities
+
+[ch5_title] Chapter five: Names and identities.
+[ch5_names] Component identifiers are never fuzzy-matched, because one character can mean a completely different part. Aegis only merges names when they differ in case, spacing, or punctuation, or when a document explicitly states they are the same. For example, P-dot-S-dot-zero-four-dash-A on a screen is merged with PS-04A. Pressure XDCR on the wiring drawing is also linked to PS-04A because the drawing says so. However, PS-04 is the old sensor that ECN-1042 replaced with PS-04A. Same position, different part, so they stay separate. And PS-40 is a different sensor in the coolant loop. Even though it is one character away from PS-04, it is never merged.
+
+## Chapter 6: Facts, revisions and trust
+
+[ch6_title] Chapter six: Facts, revisions and trust.
+[ch6_trust_clues] Trust and status are decided from clues inside each document, such as Status: Released, superseded, not reviewed, or uncontrolled copy. Trust ranks evidence when building an answer, but it never deletes lower-trust records.
+[ch6_revision_scope] Every claim carries a revision scope, meaning the software or hardware version it applies to. For example, system pressure was 180 bar before software revision 3.2, and 200 bar from revision 3.2 onward, as recorded in ECN-1042, the operator manual, and the revision history. Both values are true for their own revision, so this is an update, not a conflict. However, ECN-1042 also ties 200 bar to Series-7 units manufactured after 2024. Whether an older unit upgraded to revision 3.2 also uses 200 bar is not stated, so Aegis reports that as a gap.
+
+## Chapter 7: Conflicts
+
+[ch7_title] Chapter seven: Conflicts.
+[ch7_types] In Aegis, a conflict is any disagreement between claims, and it is never deleted. Aegis classifies conflicts into five types: version-scoped, superseded source, observation deviation, reference mismatch, and unresolved. Four of the five conflict records in this package are reference mismatches, where a revision-history row cites a document revision that is missing from the package.
+[ch7_field_reading] Another example is the field reading. Site notes report about 175 bar, read from a local gauge with no calibrated reference and no software revision recorded. An observation does not override a specification. It stays in the record as an observation deviation that needs a calibrated measurement. Meanwhile, the legacy v1 manual still says 180 bar, and is clearly marked superseded.
+
+## Chapter 8: Asking a question: a full walkthrough
+
+[ch8_title] Chapter eight: Asking a question, a full walkthrough.
+[ch8_ask_top] Let's walk through the Ask page using the hydraulic pressure question. The Ask home screen shows the knowledge base totals, evaluation questions, and recent local queries. Once you ask a question, the top result block shows the primary value and its condition: 180 bar before software revision 3.2, transitioning to 200 bar from revision 3.2. Below that are any conflict or field-reading notices, the full written answer with clickable inline source citations, other recorded values, and—when relevant—separate tables for alarm limits and related facts.
+[ch8_ask_bottom] Next to the answer sits the confidence score, ninety-nine percent, right alongside the field-reading notice. Why is confidence ninety-nine percent when site notes say 175 bar? Because each fact's confidence is extraction confidence multiplied by source trust, and an answer combines its best specification facts from independent documents. Unresolved conflicts lower confidence, but a differing field reading does not. Below the revision chart, three tabs let you inspect grouped Claims and Evidence, passages that were excluded or not used, and the step-by-step Lookup Trace. On the right, Sources used lists every cited document.
+
+## Chapter 9: Verifying a source
+
+[ch9_title] Chapter nine: Verifying a source.
+[ch9_pdf_scan] Clicking any source opens the side panel with the original document. For a born-digital PDF or a scanned page, Aegis shows the page image with the cited area highlighted. Keep one limit in mind: when a passage is long, the highlight marks where that passage starts.
+[ch9_excel_diagram] For Excel rows, PowerPoint slides, JSON paths, and Word paragraphs, Aegis renders them in their own structured layout, clearly marked Reconstructed from the file's content. And for diagrams, you can inspect the original image alongside the extracted boxes and connections.
+
+## Chapter 10: When the answer is "not found"
+
+[ch10_title] Chapter ten: When the answer is not found.
+[ch10_not_found] What happens when the documents simply do not have the answer? Consider the question: Can the system run on 3-phase 400 volts? The documents mention only a 480-volt disconnect and 480-to-120-volt control power, with nothing about 400 volts, phase count, or tolerance. So Aegis returns Not found in documents, marked as not determinable. Here, the seventy-five percent confidence tells you how sure the system is that the information is truly absent, while the 480-volt facts appear below as related information. Other questions that correctly abstain include the maximum temperature of PS-04A, the calibration interval of a voltage sensor, who approved ECN-1058, and the MTBF of valve IV-21.
+
+## Chapter 11: The other pages
+
+[ch11_title] Chapter eleven: The other pages.
+[ch11_pages] Beyond Ask, four other pages let you audit the entire knowledge base. Documents lists all twenty files with filters for file type, trust tier, and status. Components lists all forty-nine components and includes an interactive resolver where you can test IDs like P-dot-S-dot-zero-four-dash-A or PS40, see the plain-English reason for each link, and check explicit not-the-same-as entries. Conflicts shows all five records in a structured layout: what the disagreement means, all recorded values, why unrevisioned readings cannot be compared, and collapsed technical detail. Guide provides a quick reference, and Control-K opens global search from anywhere.
+
+## Chapter 12: Optional AI, privacy and export
+
+[ch12_title] Chapter twelve: Optional AI, privacy and export.
+[ch12_ai_export] Optional AI assistance is turned off by default. If a question's wording is not recognized, a model can reword it into a supported form. It never sees the documents and never writes facts, and the answer clearly displays Interpreted as. You can choose a free local model, Ollama, any OpenAI-compatible API with your own key, or Claude, and API keys stay in your browser. Finally, you can share a question by link or export an Evidence Report as PDF, Word, or Markdown. The PDF report is rendered on the server so it works in any browser, complete with numbered sources, facts relied on, cropped source images with highlighted regions, and page numbers.
+
+## Chapter 13: How well does it work?
+
+[ch13_title] Chapter thirteen: How well does it work?
+[ch13_results] Here is what was measured, along with honest caveats. On twenty-three evaluation questions, Aegis scored twenty-three out of twenty-three, with zero false statements, all not-determinable questions correctly abstained, and one hundred percent of claims linked to locatable evidence. However, the planner was built while looking at these questions, so this is an in-sample score. On fifteen reworded questions never used for tuning, Aegis answered eleven of fifteen without AI, and fifteen of fifteen with the AI reworder, with zero false statements. Here too, the AI ran only four times, so this is a small test. In component checks: twenty-nine labelled pairs had zero false merges, twenty-one hand-traced diagram edges achieved precision and recall of one point zero, and all twenty-eight key facts were found.
+
+## Chapter 14: Limits and what to check yourself
+
+[ch14_title] Chapter fourteen: Limits and what to check yourself.
+[ch14_limits] Every system has limits. First, the extraction rules were written for this document set, so a new document type needs new rules, and facts the rules miss will not be answered. Second, question wording outside eight known shapes requires the optional AI reworder. Third, source highlights mark where a long passage starts, trust weights are a policy choice, and raster-diagram reading depends on this drawing style. When reviewing an answer, check five things: the value, the revision scope, any conflicts or gaps, the confidence score, and click the source to verify.
+
+## Chapter 15: Recap
+
+[ch15_title] Chapter fifteen: Recap.
+[ch15_recap] To recap: Aegis keeps technical answers grounded with three promises. Every answer links to a clickable source, disagreements stay visible as conflicts, and not found in documents is always allowed. Start on the Ask page, use Control-K to search anything, and click any source to inspect the original file yourself. All examples in this video used fictional data for the Aegis Series-7 hydraulic control system.

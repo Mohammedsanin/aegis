@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aegis documentation query</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDF0F2; --sheet:#FFFFFF; --ink:#132029; --graphite:#5A6670; --rule:#D3D9DE; --rule-strong:#A9B3BB;
+  --amber:#D98C0F; --amber-wash:#FBF1DE; --teal:#17766A; --teal-wash:#E1F1EE; --oxide:#B3361F; --oxide-wash:#F8E6E2;
+  --hist:#8C979F; --focus:#D98C0F;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E161D; --sheet:#15212B; --ink:#E4EAEE; --graphite:#94A1AB; --rule:#24333F; --rule-strong:#3A4B58;
+  --amber:#F0A532; --amber-wash:#2B2214; --teal:#3FB8A5; --teal-wash:#12302C; --oxide:#EE7A5F; --oxide-wash:#33201B; --hist:#6E7B85;
+}}
+:root[data-theme="dark"]{
+  --paper:#0E161D; --sheet:#15212B; --ink:#E4EAEE; --graphite:#94A1AB; --rule:#24333F; --rule-strong:#3A4B58;
+  --amber:#F0A532; --amber-wash:#2B2214; --teal:#3FB8A5; --teal-wash:#12302C; --oxide:#EE7A5F; --oxide-wash:#33201B; --hist:#6E7B85;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+  background-size:32px 32px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:var(--paper);opacity:.86;pointer-events:none;z-index:-1}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 64px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.label{font:600 12px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--graphite)}
+.mono{font-family:var(--mono);font-size:12.5px}
+button{font:inherit;color:inherit}
+
+/* ---------- title block ---------- */
+.titleblock{display:grid;grid-template-columns:1fr auto;border:1.5px solid var(--ink);background:var(--sheet);border-radius:var(--r)}
+.tb-main{padding:16px 20px;border-right:1.5px solid var(--ink);display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.tb-main h1{margin:0;font:700 30px/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.tb-main .sub{font:500 18px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--graphite)}
+.tb-cells{display:grid;grid-template-columns:repeat(3,minmax(92px,auto)) auto}
+.tb-cell{padding:10px 16px;border-left:1px solid var(--rule-strong);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.tb-cell:first-child{border-left:0}
+.tb-cell b{font:600 24px/1 var(--display)}
+.theme-btn{background:none;border:0;cursor:pointer;padding:0 16px;border-left:1px solid var(--rule-strong);color:var(--graphite)}
+.theme-btn:hover{color:var(--ink)}
+
+/* ---------- ask ---------- */
+.ask{margin:22px 0 10px;background:var(--sheet);border:1.5px solid var(--ink);border-radius:var(--r);display:flex;align-items:stretch;
+  box-shadow:4px 4px 0 var(--ink)}
+.ask label.q{position:absolute;left:-9999px}
+.ask input[type=text]{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:400 19px/1.4 var(--body);padding:18px 20px}
+.ask input[type=text]::placeholder{color:var(--graphite)}
+.ask input[type=text]:focus{outline:none}
+.ask:focus-within{box-shadow:4px 4px 0 var(--amber)}
+.ask .go{border:0;border-left:1.5px solid var(--ink);background:var(--ink);color:var(--sheet);padding:0 26px;cursor:pointer;
+  font:700 16px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;border-radius:0 calc(var(--r) - 2px) calc(var(--r) - 2px) 0}
+.ask .go:hover{background:var(--amber);color:#132029}
+.ask .go:disabled{opacity:.55;cursor:progress}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--graphite)}
+.toggle input{appearance:none;width:34px;height:18px;border:1.5px solid var(--ink);border-radius:9px;position:relative;margin:0;cursor:pointer;background:var(--sheet);flex:none}
+.toggle input::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--ink);transition:transform .15s}
+.toggle input:checked{background:var(--amber)}
+.toggle input:checked::after{transform:translateX(16px)}
+.kbd{font:500 11px/1 var(--mono);border:1px solid var(--rule-strong);border-bottom-width:2px;border-radius:4px;padding:2px 5px;color:var(--graphite)}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{max-width:100%;background:var(--sheet);border:1px solid var(--rule-strong);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px;color:var(--ink);text-align:left}
+.chip:hover{border-color:var(--ink)}
+.chip .kind{font:600 11px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-right:6px}
+
+/* ---------- cards ---------- */
+.card{background:var(--sheet);border:1px solid var(--rule-strong);border-radius:var(--r)}
+.card > header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.card > .body{padding:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+.grid > *,.stack > *,.claims > *{min-width:0}
+.atext,.note,.quote,.excl,.stmt,.qecho{overflow-wrap:anywhere}
+.stack{display:grid;gap:18px}
+
+/* answer */
+.answer .body{padding:22px 24px 24px}
+.stamp{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;
+  padding:7px 11px;border:2px solid currentColor;border-radius:3px;transform:rotate(-1.2deg)}
+.st-answered{color:var(--teal)} .st-caveats{color:var(--amber)} .st-conflict{color:var(--oxide)} .st-gap{color:var(--graphite)}
+.qecho{margin:16px 0 4px;color:var(--graphite);font-size:14px}
+.interp{margin:6px 0 0;padding:8px 12px;background:var(--amber-wash);border-left:3px solid var(--amber);font-size:13.5px;border-radius:0 4px 4px 0}
+.atext{font:400 18px/1.62 var(--body);margin:14px 0 0;max-width:72ch}
+.atext .ref{font:500 12px/1 var(--mono);color:var(--graphite);background:var(--paper);border-radius:3px;padding:2px 5px;white-space:nowrap}
+.atext q{quotes:"\201C" "\201D";font-style:italic}
+.meter{display:flex;align-items:center;gap:12px;min-width:180px}
+.meter .track{flex:1;height:6px;background:var(--rule);border-radius:3px;overflow:hidden}
+.meter .fill{height:100%;background:var(--ink);transition:width .5s ease}
+.meter b{font:600 18px/1 var(--display)}
+.notes{margin-top:20px;display:grid;gap:10px}
+.note{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 14px;border-radius:4px;font-size:14px}
+.note .label{padding-top:3px}
+.note.caveat{background:var(--amber-wash)} .note.caveat .label{color:var(--amber)}
+.note.conflict{background:var(--oxide-wash)} .note.conflict .label{color:var(--oxide)}
+.note.gap{background:var(--paper);border:1px dashed var(--rule-strong)}
+.note .sub{color:var(--graphite);font-size:12.5px;margin-top:4px}
+
+/* revision ruler (signature) */
+.ruler{--cols:5}
+.ruler .axis,.ruler .row{display:grid;grid-template-columns:150px repeat(var(--cols),1fr);align-items:center}
+.ruler .axis{padding-bottom:8px;border-bottom:1.5px solid var(--ink)}
+.ruler .tick{font:600 14px/1 var(--display);letter-spacing:.04em;text-align:center;border-left:1px solid var(--rule-strong);padding:2px 0}
+.ruler .tick.planned{color:var(--graphite);font-style:italic}
+.ruler .tick small{display:block;font:500 10px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
+.ruler .row{min-height:48px;padding:4px 0;border-bottom:1px solid var(--rule);position:relative}
+.ruler .row .name{font:600 17px/1.1 var(--display);padding-right:8px}
+.ruler .row .name small{display:block;font:400 11.5px/1.3 var(--body);color:var(--graphite)}
+.ruler .lane{grid-column:2 / -1;position:relative;height:100%;background:
+  repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/var(--cols) - 1px),var(--rule) calc(100%/var(--cols) - 1px),var(--rule) calc(100%/var(--cols)))}
+.ruler .bar{position:absolute;top:50%;height:16px;transform:translateY(-50%) scaleX(0);transform-origin:left;border-radius:3px;
+  animation:grow .6s cubic-bezier(.2,.7,.2,1) forwards}
+.bar.current{background:var(--teal)} .bar.historical{background:var(--hist)}
+.bar.superseded{background:repeating-linear-gradient(135deg,var(--hist) 0 4px,transparent 4px 8px);border:1px solid var(--hist)}
+.bar.observed{background:transparent;border:2px dashed var(--amber)}
+.bar.unknown{background:transparent;border:1.5px dashed var(--rule-strong)}
+.bar span{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:500 10.5px/1 var(--mono);color:var(--sheet);white-space:nowrap}
+.bar.unknown span,.bar.observed span,.bar.superseded span{color:var(--graphite)}
+@keyframes grow{to{transform:translateY(-50%) scaleX(1)}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:var(--graphite)}
+.legend i{display:inline-block;width:18px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+/* sources */
+.src{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.src:last-child{border-bottom:0}
+.tier{font:600 11px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:3px;white-space:nowrap;border:1px solid}
+.t-high{color:var(--teal);border-color:var(--teal)} .t-mid{color:var(--ink);border-color:var(--rule-strong)}
+.t-low{color:var(--amber);border-color:var(--amber)} .t-out{color:var(--oxide);border-color:var(--oxide)}
+.src .doc{font-weight:600;font-size:14px;line-height:1.3}
+.src .doc small{display:block;font-weight:400;color:var(--graphite);font-size:12px}
+.trustbar{width:56px;height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+.trustbar i{display:block;height:100%;background:var(--ink)}
+
+/* evidence */
+.section-h{flex-wrap:wrap;gap:6px 16px;display:flex;align-items:baseline;justify-content:space-between;margin:30px 0 12px;border-bottom:1.5px solid var(--ink);padding-bottom:8px}
+.section-h h2{margin:0;font:700 22px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.claims{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.claim{background:var(--sheet);border:1px solid var(--rule-strong);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px;
+  opacity:0;animation:rise .4s ease forwards}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.claim .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.claim .cid{font:500 12px/1 var(--mono);color:var(--graphite)}
+.claim .stmt{font-size:14.5px;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:500 11.5px/1 var(--body);padding:4px 7px;border-radius:3px;background:var(--paper);color:var(--graphite)}
+.tag.current{background:var(--teal-wash);color:var(--teal)} .tag.historical{color:var(--graphite)}
+.tag.superseded,.tag.unverified{background:var(--oxide-wash);color:var(--oxide)}
+.tag.observation,.tag.statement{background:var(--amber-wash);color:var(--amber)}
+.quote{border-left:3px solid var(--ink);padding:6px 0 6px 12px;font-size:13.5px;color:var(--ink)}
+.quote .loc{display:block;font:400 11.5px/1.5 var(--mono);color:var(--graphite);margin-top:6px;word-break:break-word}
+.quote .loc b{font-weight:500;color:var(--ink)}
+details.more summary{cursor:pointer;font-size:12.5px;color:var(--graphite)}
+details.more[open] summary{margin-bottom:8px}
+.ocr{font:400 11.5px/1.5 var(--mono);color:var(--graphite);background:var(--paper);padding:6px 8px;border-radius:3px;margin-top:6px}
+.claim .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid var(--rule);font-size:12px;color:var(--graphite)}
+.excl li{margin:0 0 10px} .excl .why{color:var(--oxide);font-size:12.5px}
+pre.trace{white-space:pre-wrap;font:400 11.5px/1.5 var(--mono);color:var(--graphite);margin:0;max-height:340px;overflow:auto}
+
+/* register (empty state) */
+.register{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.reg-tier{background:var(--sheet);border:1px solid var(--rule-strong);border-top:3px solid currentColor;border-radius:var(--r);padding:14px 16px}
+.reg-tier.t-mid{color:var(--rule-strong)} .reg-tier .reg-doc,.reg-tier p{color:var(--graphite)} .reg-tier .reg-doc span:first-child{color:var(--ink)}
+.reg-tier h3{margin:0 0 4px;font:700 17px/1.1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.reg-tier p{margin:0 0 10px;font-size:12.5px;color:var(--graphite)}
+.reg-doc{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--rule);font-size:13.5px}
+.reg-doc .mono{color:var(--graphite);font-size:11.5px;white-space:nowrap}
+.intro{max-width:70ch;color:var(--graphite);margin:0 0 18px}
+
+/* states */
+.loading{padding:40px 24px;text-align:center;color:var(--graphite)}
+.loading .pulse{display:inline-block;width:160px;height:4px;background:var(--rule);border-radius:2px;overflow:hidden;position:relative;margin-bottom:14px}
+.loading .pulse::after{content:"";position:absolute;inset:0;width:40%;background:var(--amber);animation:slide 1.1s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.error{padding:16px;border:1.5px solid var(--oxide);border-radius:var(--r);background:var(--oxide-wash);color:var(--oxide)}
+footer{margin-top:48px;color:var(--graphite);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .titleblock{grid-template-columns:1fr}
+  .tb-main{border-right:0;border-bottom:1.5px solid var(--ink)}
+  .tb-cells{grid-template-columns:repeat(3,1fr) auto}
+}
+@media (max-width:560px){
+  main{padding:16px 16px 48px}
+  .tb-cells{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+  .tb-cell{padding:10px 12px;min-width:0}
+  .theme-btn{padding:0 12px}
+  .card > header{flex-wrap:wrap}
+  .meter{min-width:0;width:100%}
+  .answer .body{padding:18px 16px 20px}
+  .atext{font-size:16.5px}
+  .tools > span{display:none}
+  .tb-main h1{font-size:24px}
+  .ask{flex-direction:column}
+  .ask .go{border-left:0;border-top:1.5px solid var(--ink);padding:14px;border-radius:0 0 calc(var(--r) - 2px) calc(var(--r) - 2px)}
+  .ruler .axis,.ruler .row{grid-template-columns:84px repeat(var(--cols),1fr)}
+  .claims{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
+  .ruler .bar{transform:translateY(-50%) scaleX(1)} .claim{opacity:1}}
+</style>
+</head>
+<body>
+<main>
+  <section class="titleblock" aria-label="System">
+    <div class="tb-main">
+      <h1>Aegis Series-7 HCS</h1>
+      <span class="sub">Documentation query</span>
+    </div>
+    <div class="tb-cells">
+      <div class="tb-cell"><span class="label">Documents</span><b id="m-docs">—</b></div>
+      <div class="tb-cell"><span class="label">Facts</span><b id="m-claims">—</b></div>
+      <div class="tb-cell"><span class="label">Conflicts</span><b id="m-conf">—</b></div>
+      <button class="theme-btn label" id="theme" type="button" aria-label="Switch colour theme">Theme</button>
+    </div>
+  </section>
+
+  <form class="ask" id="f" autocomplete="off">
+    <label class="q" for="q">Question</label>
+    <input type="text" id="q" placeholder="Ask about pressures, alarms, components, revisions…" autofocus>
+    <button class="go" id="go" type="submit">Ask</button>
+  </form>
+  <div class="tools">
+    <label class="toggle" title="Uses a local open-source model (Qwen2.5-1.5B) only when the question's wording isn't recognised. Facts still come only from the documents.">
+      <input type="checkbox" id="oss"> Rewrite unfamiliar wording with the local LLM
+    </label>
+    <span style="color:var(--graphite);font-size:13px"><span class="kbd">/</span> to focus the question</span>
+  </div>
+  <div class="examples" id="ex" aria-label="Example questions"></div>
+
+  <div id="out" aria-live="polite"></div>
+
+  <footer>
+    <span>Answers are built only from extracted facts. Every fact links to its file and location.</span>
+    <span class="mono" id="foot-meta"></span>
+  </footer>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let META = null, DOCS = {};
+
+const EXAMPLES = [
+  ['Scope', 'What is the current normal operating pressure for the HPU, and under what conditions does that apply?'],
+  ['Identity', 'Is PS-04 the same as PS-40?'],
+  ['Drawing', 'Which components connect directly to the HCS controller, according to the hydraulic schematic?'],
+  ['Screenshot', 'What sensor ID appears on the diagnostics screenshot, and does it match a known component?'],
+  ['Procedure', 'What action is required if alarm A17 persists for more than 10 seconds?'],
+  ['History', 'What was the operating pressure threshold before software revision 3.2, and what changed it?'],
+  ['Gap', 'What is the maximum continuous operating temperature of PS-04A?'],
+];
+const TIERS = {
+  change_notice:['Change notice','t-high','Released engineering change notices — authoritative for what they change.'],
+  controlled_doc:['Controlled','t-high','Revision-numbered manuals, references and drawings.'],
+  controlled_incomplete:['Controlled · partial','t-mid','Controlled, but states it is incomplete.'],
+  machine_config:['Machine export','t-mid','Configuration of one deployed unit.'],
+  hmi_observation:['HMI observation','t-mid','Screens from one unit at one moment — observations, not specs.'],
+  uncontrolled_record:['Uncontrolled record','t-low','Records of an event, marked uncontrolled.'],
+  derivative:['Training','t-low','Restates manuals; explicitly not a procedure.'],
+  superseded:['Superseded','t-low','Valid only for the revisions it states.'],
+  unreviewed_field_note:['Field notes','t-low','Informal, unreviewed, no revision control.'],
+  out_of_scope:['Out of scope','t-out','Not about this equipment. Never used as evidence.'],
+};
+const STATUS = {
+  answered:['Answered','st-answered'], answered_with_caveats:['Answered · caveats','st-caveats'],
+  answered_with_conflicts:['Answered · conflict','st-conflict'], not_determinable:['Not in the documents','st-gap'],
+  partially_answered:['Partial answer','st-caveats'],
+};
+const tierTag = t => { const x = TIERS[t] || [t,'t-mid']; return `<span class="tier ${x[1]}">${esc(x[0])}</span>`; };
+const docName = id => { const d = DOCS[id]; if (!d) return id; return (d.doc_number || d.path.split('/').pop()) + (d.revision && !String(d.doc_number||'').startsWith('ECN') ? ' Rev ' + d.revision : ''); };
+
+// ---------- theme ----------
+(function(){ let t=null; try{ t=localStorage.getItem('aegis-theme'); }catch(e){} if(t) document.documentElement.dataset.theme=t; })();
+$('#theme').onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next; try{ localStorage.setItem('aegis-theme', next); }catch(e){}
+};
+
+// ---------- examples / keyboard ----------
+EXAMPLES.forEach(([k, t]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+  b.innerHTML = `<span class="kind">${k}</span>${esc(t)}`; b.onclick = () => { $('#q').value = t; ask(); };
+  $('#ex').appendChild(b);
+});
+document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== $('#q')) { e.preventDefault(); $('#q').focus(); } });
+$('#f').onsubmit = e => { e.preventDefault(); ask(); };
+
+// ---------- meta + register ----------
+async function loadMeta(){
+  try {
+    META = await (await fetch('/api/meta')).json();
+    META.docs.forEach(d => DOCS[d.doc_id] = d);
+    $('#m-docs').textContent = META.documents; $('#m-claims').textContent = META.claims; $('#m-conf').textContent = META.conflicts;
+    $('#foot-meta').textContent = `${META.segments} evidence segments · ${META.entities} entities`;
+    if (!$('#out').innerHTML.trim()) renderRegister();
+  } catch(e) { $('#out').innerHTML = `<div class="error">Couldn't load the knowledge base. Check that the server is running, then reload the page.</div>`; }
+}
+function renderRegister(){
+  const groups = {};
+  META.docs.forEach(d => (groups[d.trust_tier] = groups[d.trust_tier] || []).push(d));
+  const order = Object.keys(TIERS).filter(t => groups[t]);
+  $('#out').innerHTML = `
+    <div class="section-h"><h2>Document register</h2><span class="label">${META.documents} files · grouped by how much they're trusted</span></div>
+    <p class="intro">Ask a question above. Each answer is assembled from facts extracted from these files, shows the software revisions each fact applies to, and says plainly when the documents disagree or don't say.</p>
+    <div class="register">${order.map(t => `
+      <div class="reg-tier ${TIERS[t][1]}"><h3>${esc(TIERS[t][0])}</h3><p>${esc(TIERS[t][2])}</p>
+        ${groups[t].map(d => `<div class="reg-doc"><span>${esc(docName(d.doc_id))}<br><span style="color:var(--graphite);font-size:12px">${esc(d.title || '')}</span></span><span class="mono">${esc(d.fmt)}</span></div>`).join('')}
+      </div>`).join('')}</div>`;
+}
+
+// ---------- ask ----------
+async function ask(){
+  const q = $('#q').value.trim(); if (!q) { $('#q').focus(); return; }
+  const oss = $('#oss').checked;
+  try { history.replaceState(null, '', '?q=' + encodeURIComponent(q) + (oss ? '&oss=1' : '')); } catch(e) {}
+  $('#go').disabled = true;
+  $('#out').innerHTML = `<div class="loading"><div class="pulse"></div><div>${oss ? 'Reading the knowledge base · the local LLM loads on first use (about 10 s)…' : 'Reading the knowledge base…'}</div></div>`;
+  try {
+    const r = await fetch('/api/ask?q=' + encodeURIComponent(q) + (oss ? '&oss=true' : ''));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    render(await r.json());
+  } catch(e) {
+    $('#out').innerHTML = `<div class="error">The question couldn't be answered (${esc(e.message)}). Check that the server is still running, then try again.</div>`;
+  } finally { $('#go').disabled = false; }
+}
+
+// ---------- render ----------
+function fmtAnswer(t){
+  let s = esc(t);
+  s = s.replace(/^\(Interpreted as: &quot;.*?&quot;\) /, '');
+  s = s.replace(/\[([^\]]{2,90})\]/g, '<span class="ref">$1</span>');
+  s = s.replace(/&quot;([^&]{8,400}?)&quot;/g, '<q>$1</q>');
+  return s;
+}
+function revKey(r){ return String(r).split('.').map(Number); }
+function cmp(a,b){ const x=revKey(a), y=revKey(b); for(let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d; } return 0; }
+
+function ruler(claims){
+  if (!META) return '';
+  const revs = META.revisions.map(r => r.rev);
+  const n = revs.length;
+  const groups = new Map();
+  claims.forEach(c => {
+    const v = c.value;
+    if (typeof v !== 'number') return;                     // the ruler plots numeric values only
+    const sr = c.scope_range || {};
+    const cls = !sr.known ? ((c.kind === 'observation' || c.kind === 'statement') ? 'observed' : 'unknown')
+      : (c.status === 'superseded' ? 'superseded' : (c.kind === 'observation' ? 'observed' : (c.status === 'historical' ? 'historical' : 'current')));
+    const key = [v, c.unit, sr.min, sr.max, sr.known, cls].join('|');
+    if (!groups.has(key)) groups.set(key, Object.assign({}, c, {cls, srcs: new Set()}));
+    groups.get(key).srcs.add(c.source);
+  });
+  const order = {current:0, historical:1, observed:2, superseded:3, unknown:4};
+  const rows = [...groups.values()].sort((x, y) => order[x.cls] - order[y.cls] || y.value - x.value);
+  const scoped = rows.filter(c => c.scope_range && c.scope_range.known);
+  if (!scoped.length) return '';
+  const pos = (rev, isMax) => { if (!rev) return isMax ? n : 0; let i = revs.findIndex(r => cmp(r, rev) >= 0); return i < 0 ? n : i; };
+  const show = rows.slice(0, 9);
+  const body = show.map((c, i) => {
+    const v = c.value, sr = c.scope_range || {};
+    const cls = c.cls;
+    let a = 0, b = n;
+    if (sr.known) { a = pos(sr.min, false); b = pos(sr.max, true); }
+    if (b <= a) b = a + 1;
+    const unit = c.unit && c.unit.length < 6 ? ' ' + c.unit : '';
+    const tag = !sr.known ? (cls === 'observed' ? 'revision not recorded' : 'not stated') : '';
+    return `<div class="row"><div class="name">${esc(v)}${esc(unit)}<small>${esc(c.predicate.replace(/_/g,' '))} · ${c.srcs.size > 1 ? c.srcs.size + ' sources' : esc(docName(c.source))}</small></div>
+      <div class="lane"><div class="bar ${cls}" style="left:${a/n*100}%;width:${(b-a)/n*100}%;animation-delay:${i*70}ms" title="${esc(c.scope)}"><span>${esc(tag)}</span></div></div></div>`;
+  }).join('');
+  const axis = META.revisions.map(r => `<div class="tick ${r.planned ? 'planned' : ''}">${esc(r.rev)}${r.planned ? '<small>planned</small>' : ''}</div>`).join('');
+  return `<section class="card ruler" style="--cols:${n}"><header><span class="label">Applies to software revision</span><span class="label">${rows.length} value${rows.length>1?'s':''}</span></header>
+    <div class="body"><div class="axis"><div></div>${axis}</div>${body}
+    <div class="legend"><span><i style="background:var(--teal)"></i>Current spec</span><span><i style="background:var(--hist)"></i>Earlier revisions</span>
+    <span><i style="background:repeating-linear-gradient(135deg,var(--hist) 0 3px,transparent 3px 6px);border:1px solid var(--hist)"></i>Superseded doc</span>
+    <span><i style="border:2px dashed var(--amber)"></i>Field observation</span></div></div></section>`;
+}
+
+function sources(claims){
+  const by = {};
+  claims.forEach(c => { (by[c.source] = by[c.source] || []).push(c); });
+  const ids = Object.keys(by).sort((a,b) => (DOCS[b]?.trust||0) - (DOCS[a]?.trust||0));
+  if (!ids.length) return '';
+  return `<section class="card"><header><span class="label">Sources used</span><span class="label">${ids.length}</span></header><div class="body" style="padding-top:4px;padding-bottom:4px">
+    ${ids.map(id => { const d = DOCS[id] || {}; return `<div class="src">${tierTag(d.trust_tier)}
+      <div class="doc">${esc(docName(id))}<small>${esc(d.title || d.path || '')}</small></div>
+      <div title="Source trust ${d.trust}"><div class="trustbar"><i style="width:${(d.trust||0)*100}%"></i></div><div class="mono" style="color:var(--graphite);text-align:right;margin-top:3px">${by[id].length} fact${by[id].length>1?'s':''}</div></div></div>`; }).join('')}
+  </div></section>`;
+}
+
+function claimCard(c, i){
+  const ev = c.evidence || [];
+  const first = ev[0];
+  const quote = e => `<div class="quote">${esc(e.quote)}<span class="loc"><b>${esc(e.path)}</b> › ${esc(e.locator || '—')} · ${esc(e.method)}</span>
+      ${e.raw_ocr ? `<div class="ocr">Raw OCR: ${esc(e.raw_ocr)}</div>` : ''}</div>`;
+  const stTag = c.kind === 'spec' ? c.status : c.kind;
+  return `<article class="claim" style="animation-delay:${Math.min(i,12)*40}ms">
+    <div class="top"><span class="cid">${esc(c.claim_id)}</span>${tierTag(DOCS[c.source]?.trust_tier)}</div>
+    <div class="stmt">${esc(c.statement)}</div>
+    <div class="tags"><span class="tag ${esc(stTag)}">${esc(stTag)}${c.kind !== 'spec' && c.status !== 'current' ? ' · ' + esc(c.status) : ''}</span><span class="tag">${esc(c.scope)}</span></div>
+    ${first ? quote(first) : ''}
+    ${ev.length > 1 ? `<details class="more"><summary>${ev.length - 1} more evidence location${ev.length > 2 ? 's' : ''}</summary>${ev.slice(1).map(quote).join('')}</details>` : ''}
+    <div class="foot"><span class="mono">${esc(c.method)}</span><span>confidence ${Number(c.confidence).toFixed(2)}</span></div>
+  </article>`;
+}
+
+function render(a){
+  const st = STATUS[a.status] || [a.status, 'st-answered'];
+  const conf = Math.round((a.confidence || 0) * 100);
+  const confLabel = a.status === 'not_determinable' ? 'Confidence it is absent' : 'Confidence';
+  const notes = [
+    ...(a.caveats || []).map(c => `<div class="note caveat"><span class="label">Caveat</span><div>${esc(c)}</div></div>`),
+    ...(a.conflicts || []).map(x => `<div class="note conflict"><span class="label">Conflict</span><div>${esc(x.resolution)}<div class="sub">${esc(x.kind.replace(/_/g,' '))} · ${esc(x.subject)} · ${esc(x.predicate.replace(/_/g,' '))}</div></div></div>`),
+    ...(a.gaps || []).map(g => `<div class="note gap"><span class="label">Not stated</span><div>${esc(g)}</div></div>`),
+  ].join('');
+  const interp = a.llm && a.llm.used ? (a.llm.accepted
+      ? `<div class="interp">Read as: <strong>${esc(a.llm.rewrite)}</strong> <span style="color:var(--graphite)">— reworded by the local LLM (${esc(a.llm.seconds)} s); facts still come only from the documents.</span></div>`
+      : `<div class="interp">The local LLM couldn't map this wording to a supported question (${esc(a.llm.reason || '')}).</div>`) : '';
+  const claims = a.claims || [];
+  const excl = a.excluded || [];
+  const related = a.related_not_answering || [];
+  $('#out').innerHTML = `
+    <div class="grid">
+      <section class="card answer">
+        <header><span class="stamp ${st[1]}">${esc(st[0])}</span>
+          <div class="meter" title="${confLabel}"><span class="label">${confLabel}</span><div class="track"><div class="fill" style="width:0%"></div></div><b>${conf}%</b></div></header>
+        <div class="body">
+          <div class="qecho">${esc(a.original_question || a.question)}</div>${interp}
+          <p class="atext">${fmtAnswer(a.answer)}</p>
+          ${notes ? `<div class="notes">${notes}</div>` : ''}
+        </div>
+      </section>
+      <div class="stack">${ruler(claims)}${sources(claims)}
+        ${!claims.length && !excl.length ? `<section class="card"><div class="body" style="color:var(--graphite);font-size:14px">No document states this. Nothing was used as evidence.</div></section>` : ''}</div>
+    </div>
+    ${claims.length ? `<div class="section-h"><h2>Evidence</h2><span class="label">${claims.length} fact${claims.length>1?'s':''} · each traced to file and location</span></div>
+      <div class="claims">${claims.map(claimCard).join('')}</div>` : ''}
+    ${excl.length || related.length ? `<div class="section-h"><h2>Checked, not used</h2><span class="label">why these passages don't answer the question</span></div>
+      <section class="card"><div class="body"><ul class="excl" style="margin:0;padding-left:18px">
+      ${[...excl, ...related].map(e => `<li><span class="mono">${esc(docName(e.doc_id))} › ${esc(e.locator)}</span><div>${esc(e.quote)}</div><div class="why">${esc(e.reason)}</div></li>`).join('')}
+      </ul></div></section>` : ''}
+    <details class="card" style="margin-top:18px"><summary class="label" style="padding:14px 16px;cursor:pointer">Agent trace · ${(a.trace || []).length} steps · question type: ${esc(a.shape)}</summary>
+      <div class="body" style="border-top:1px solid var(--rule)"><pre class="trace">${esc(JSON.stringify(a.trace, null, 1))}</pre></div></details>`;
+  requestAnimationFrame(() => { const f = document.querySelector('.meter .fill'); if (f) f.style.width = conf + '%'; });
+}
+
+loadMeta().then(() => {
+  const p = new URLSearchParams(location.search);
+  if (p.get('q')) { $('#q').value = p.get('q'); $('#oss').checked = p.get('oss') === '1'; ask(); }
+});
+</script>
+</body>
+</html>

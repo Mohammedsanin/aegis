@@ -1,0 +1,779 @@
+1
+00:00:00,350 --> 00:00:02,991
+Welcome to the complete guide to Aegis.
+
+2
+00:00:02,991 --> 00:00:08,613
+This video is organized into fifteen chapters, so you can watch straight through or
+
+3
+00:00:08,613 --> 00:00:09,967
+jump to any section.
+
+4
+00:00:09,967 --> 00:00:15,047
+All examples use fictional data for a fictional machine: the Aegis Series-7
+
+5
+00:00:15,047 --> 00:00:16,740
+hydraulic control system.
+
+6
+00:00:17,683 --> 00:00:20,513
+Chapter one: Why this exists.
+
+7
+00:00:21,450 --> 00:00:24,137
+Technical documentation is rarely neat.
+
+8
+00:00:24,137 --> 00:00:29,717
+When engineers, auditors, or operations staff need an answer, the facts are often
+
+9
+00:00:29,717 --> 00:00:35,434
+spread across manuals, engineering change notices, scanned pages, spreadsheets, and
+
+10
+00:00:35,434 --> 00:00:36,261
+field notes.
+
+11
+00:00:36,261 --> 00:00:41,428
+Documents contradict each other, cover different software revisions, or use
+
+12
+00:00:41,428 --> 00:00:43,770
+different names for the same part.
+
+13
+00:00:44,983 --> 00:00:47,603
+Aegis solves this without guessing.
+
+14
+00:00:47,603 --> 00:00:49,399
+It makes three promises.
+
+15
+00:00:49,399 --> 00:00:55,611
+First, every answer has a source, linking back to the exact page, cell, or diagram.
+
+16
+00:00:55,611 --> 00:01:01,747
+Second, disagreements between documents are shown openly, never hidden or deleted.
+
+17
+00:01:01,747 --> 00:01:07,735
+Third, if the documents do not state an answer, saying not found in documents is
+
+18
+00:01:07,735 --> 00:01:08,333
+allowed.
+
+19
+00:01:09,550 --> 00:01:12,120
+Chapter two: The data set.
+
+20
+00:01:13,083 --> 00:01:20,334
+The example package describes the fictional Aegis Series-7 hydraulic control system.
+
+21
+00:01:20,334 --> 00:01:27,412
+It contains twenty documents across eight file types: born-digital PDFs, a scanned
+
+22
+00:01:27,412 --> 00:01:33,714
+PDF, HTML, Excel, Word, PNG images of diagrams and screenshots, JSON, and
+
+23
+00:01:33,714 --> 00:01:34,663
+PowerPoint.
+
+24
+00:01:35,850 --> 00:01:40,879
+Each document is assigned a trust tier, which simply means how reliable that
+
+25
+00:01:40,879 --> 00:01:43,659
+document is as a source of official facts.
+
+26
+00:01:43,659 --> 00:01:49,151
+The package includes official manuals, engineering change notices, field notes, and
+
+27
+00:01:49,151 --> 00:01:51,335
+an irrelevant reference document.
+
+28
+00:01:51,335 --> 00:01:54,181
+That noise document is a safety data sheet.
+
+29
+00:01:54,181 --> 00:01:59,607
+Because it states it does not describe the equipment, Aegis marks it out of scope,
+
+30
+00:01:59,607 --> 00:02:01,460
+and it contributes no facts.
+
+31
+00:02:02,650 --> 00:02:05,910
+Chapter three: How the knowledge base is built.
+
+32
+00:02:06,850 --> 00:02:12,749
+Aegis builds its knowledge base using explicit rules, not artificial intelligence.
+
+33
+00:02:12,749 --> 00:02:18,791
+That means the same twenty documents always produce the exact same output, and every
+
+34
+00:02:18,791 --> 00:02:21,525
+fact records the rule that created it.
+
+35
+00:02:21,525 --> 00:02:23,611
+The pipeline has five layers.
+
+36
+00:02:23,611 --> 00:02:28,574
+First, Document: one record per file, with its trust tier and status.
+
+37
+00:02:28,574 --> 00:02:32,962
+Second, Segment: three hundred twenty-one pieces of evidence.
+
+38
+00:02:32,962 --> 00:02:39,005
+Here, evidence means one addressable passage, table row, or diagram element with its
+
+39
+00:02:39,005 --> 00:02:40,084
+exact location.
+
+40
+00:02:40,084 --> 00:02:44,760
+Third, Entity: forty-nine real-world components with their names.
+
+41
+00:02:44,760 --> 00:02:50,299
+Fourth, Claim: two hundred sixty-six typed facts, each with a revision scope.
+
+42
+00:02:50,299 --> 00:02:54,615
+A claim is a single structured fact extracted from evidence.
+
+43
+00:02:54,615 --> 00:02:59,650
+Fifth, Conflict: five recorded disagreements, which are never deleted.
+
+44
+00:03:00,850 --> 00:03:08,100
+Born-digital PDFs, Word, Excel, HTML, JSON, and PowerPoint files are read directly
+
+45
+00:03:08,100 --> 00:03:13,229
+by rules, preserving the exact page, cell, slide, or path.
+
+46
+00:03:13,229 --> 00:03:20,391
+Only scans and images use a text-recognition model called OCR, followed by narrow
+
+47
+00:03:20,391 --> 00:03:21,540
+repair rules.
+
+48
+00:03:22,750 --> 00:03:25,850
+Chapter four: Reading hard files.
+
+49
+00:03:26,817 --> 00:03:32,438
+Scans often have smudges or skewed text that trip up optical character recognition.
+
+50
+00:03:32,438 --> 00:03:37,924
+On the scanned page in this package, raw OCR had a character error rate of eleven
+
+51
+00:03:37,924 --> 00:03:39,144
+point two percent.
+
+52
+00:03:39,144 --> 00:03:43,478
+Narrow repair rules brought that down to one point five percent.
+
+53
+00:03:43,478 --> 00:03:48,897
+Importantly, Aegis always keeps the raw OCR text so nothing is silently altered.
+
+54
+00:03:50,083 --> 00:03:54,954
+Engineering diagrams are read as geometry rather than guessed from captions.
+
+55
+00:03:54,954 --> 00:04:00,080
+Boxes become components, lines become connections, and each line's meaning comes
+
+56
+00:04:00,080 --> 00:04:01,554
+from the legend colour.
+
+57
+00:04:01,554 --> 00:04:06,553
+If a line crosses another area without touching a box, Aegis records it as not
+
+58
+00:04:06,553 --> 00:04:07,193
+connected.
+
+59
+00:04:08,383 --> 00:04:11,603
+Chapter five: Names and identities.
+
+60
+00:04:12,550 --> 00:04:18,882
+Component identifiers are never fuzzy-matched, because one character can mean a
+
+61
+00:04:18,882 --> 00:04:20,966
+completely different part.
+
+62
+00:04:20,966 --> 00:04:27,700
+Aegis only merges names when they differ in case, spacing, or punctuation, or when a
+
+63
+00:04:27,700 --> 00:04:31,307
+document explicitly states they are the same.
+
+64
+00:04:31,307 --> 00:04:37,399
+For example, P-dot-S-dot-zero-four-dash-A on a screen is merged with PS-04A.
+
+65
+00:04:37,399 --> 00:04:43,811
+Pressure XDCR on the wiring drawing is also linked to PS-04A because the drawing
+
+66
+00:04:43,811 --> 00:04:44,452
+says so.
+
+67
+00:04:44,452 --> 00:04:49,903
+However, PS-04 is the old sensor that ECN-1042 replaced with PS-04A.
+
+68
+00:04:49,903 --> 00:04:54,151
+Same position, different part, so they stay separate.
+
+69
+00:04:54,151 --> 00:04:58,319
+And PS-40 is a different sensor in the coolant loop.
+
+70
+00:04:58,319 --> 00:05:03,770
+Even though it is one character away from PS-04, it is never merged.
+
+71
+00:05:04,983 --> 00:05:08,823
+Chapter six: Facts, revisions and trust.
+
+72
+00:05:09,783 --> 00:05:15,201
+Trust and status are decided from clues inside each document, such as Status:
+
+73
+00:05:15,201 --> 00:05:19,212
+Released, superseded, not reviewed, or uncontrolled copy.
+
+74
+00:05:19,212 --> 00:05:24,700
+Trust ranks evidence when building an answer, but it never deletes lower-trust
+
+75
+00:05:24,700 --> 00:05:25,263
+records.
+
+76
+00:05:26,450 --> 00:05:33,329
+Every claim carries a revision scope, meaning the software or hardware version it
+
+77
+00:05:33,329 --> 00:05:34,263
+applies to.
+
+78
+00:05:34,263 --> 00:05:41,227
+For example, system pressure was 180 bar before software revision 3.2, and 200 bar
+
+79
+00:05:41,227 --> 00:05:47,936
+from revision 3.2 onward, as recorded in ECN-1042, the operator manual, and the
+
+80
+00:05:47,936 --> 00:05:49,380
+revision history.
+
+81
+00:05:49,380 --> 00:05:56,344
+Both values are true for their own revision, so this is an update, not a conflict.
+
+82
+00:05:56,344 --> 00:06:02,968
+However, ECN-1042 also ties 200 bar to Series-7 units manufactured after 2024.
+
+83
+00:06:02,968 --> 00:06:09,932
+Whether an older unit upgraded to revision 3.2 also uses 200 bar is not stated, so
+
+84
+00:06:09,932 --> 00:06:12,310
+Aegis reports that as a gap.
+
+85
+00:06:13,517 --> 00:06:16,017
+Chapter seven: Conflicts.
+
+86
+00:06:16,983 --> 00:06:22,589
+In Aegis, a conflict is any disagreement between claims, and it is never deleted.
+
+87
+00:06:22,589 --> 00:06:27,988
+Aegis classifies conflicts into five types: version-scoped, superseded source,
+
+88
+00:06:27,988 --> 00:06:32,002
+observation deviation, reference mismatch, and unresolved.
+
+89
+00:06:32,002 --> 00:06:37,746
+Four of the five conflict records in this package are reference mismatches, where a
+
+90
+00:06:37,746 --> 00:06:43,283
+revision-history row cites a document revision that is missing from the package.
+
+91
+00:06:44,483 --> 00:06:47,209
+Another example is the field reading.
+
+92
+00:06:47,209 --> 00:06:52,733
+Site notes report about 175 bar, read from a local gauge with no calibrated
+
+93
+00:06:52,733 --> 00:06:55,973
+reference and no software revision recorded.
+
+94
+00:06:55,973 --> 00:06:59,582
+An observation does not override a specification.
+
+95
+00:06:59,582 --> 00:07:05,033
+It stays in the record as an observation deviation that needs a calibrated
+
+96
+00:07:05,033 --> 00:07:05,916
+measurement.
+
+97
+00:07:05,916 --> 00:07:11,293
+Meanwhile, the legacy v1 manual still says 180 bar, and is clearly marked
+
+98
+00:07:11,293 --> 00:07:12,103
+superseded.
+
+99
+00:07:13,317 --> 00:07:17,327
+Chapter eight: Asking a question, a full walkthrough.
+
+100
+00:07:18,283 --> 00:07:23,197
+Let's walk through the Ask page using the hydraulic pressure question.
+
+101
+00:07:23,197 --> 00:07:28,673
+The Ask home screen shows the knowledge base totals, evaluation questions, and
+
+102
+00:07:28,673 --> 00:07:30,147
+recent local queries.
+
+103
+00:07:30,147 --> 00:07:35,553
+Once you ask a question, the top result block shows the primary value and its
+
+104
+00:07:35,553 --> 00:07:41,029
+condition: 180 bar before software revision 3.2, transitioning to 200 bar from
+
+105
+00:07:41,029 --> 00:07:41,941
+revision 3.2.
+
+106
+00:07:41,941 --> 00:07:47,698
+Below that are any conflict or field-reading notices, the full written answer with
+
+107
+00:07:47,698 --> 00:07:53,595
+clickable inline source citations, other recorded values, and—when relevant—separate
+
+108
+00:07:53,595 --> 00:07:56,543
+tables for alarm limits and related facts.
+
+109
+00:07:57,750 --> 00:08:03,339
+Next to the answer sits the confidence score, ninety-nine percent, right alongside
+
+110
+00:08:03,339 --> 00:08:05,042
+the field-reading notice.
+
+111
+00:08:05,042 --> 00:08:09,541
+Why is confidence ninety-nine percent when site notes say 175 bar?
+
+112
+00:08:09,541 --> 00:08:15,197
+Because each fact's confidence is extraction confidence multiplied by source trust,
+
+113
+00:08:15,197 --> 00:08:20,582
+and an answer combines its best specification facts from independent documents.
+
+114
+00:08:20,582 --> 00:08:25,898
+Unresolved conflicts lower confidence, but a differing field reading does not.
+
+115
+00:08:25,898 --> 00:08:31,418
+Below the revision chart, three tabs let you inspect grouped Claims and Evidence,
+
+116
+00:08:31,418 --> 00:08:36,530
+passages that were excluded or not used, and the step-by-step Lookup Trace.
+
+117
+00:08:36,530 --> 00:08:40,210
+On the right, Sources used lists every cited document.
+
+118
+00:08:41,417 --> 00:08:44,467
+Chapter nine: Verifying a source.
+
+119
+00:08:45,417 --> 00:08:49,932
+Clicking any source opens the side panel with the original document.
+
+120
+00:08:49,932 --> 00:08:55,443
+For a born-digital PDF or a scanned page, Aegis shows the page image with the cited
+
+121
+00:08:55,443 --> 00:08:56,572
+area highlighted.
+
+122
+00:08:56,572 --> 00:09:01,751
+Keep one limit in mind: when a passage is long, the highlight marks where that
+
+123
+00:09:01,751 --> 00:09:02,747
+passage starts.
+
+124
+00:09:03,950 --> 00:09:09,448
+For Excel rows, PowerPoint slides, JSON paths, and Word paragraphs, Aegis renders
+
+125
+00:09:09,448 --> 00:09:14,945
+them in their own structured layout, clearly marked Reconstructed from the file's
+
+126
+00:09:14,945 --> 00:09:15,488
+content.
+
+127
+00:09:15,488 --> 00:09:21,054
+And for diagrams, you can inspect the original image alongside the extracted boxes
+
+128
+00:09:21,054 --> 00:09:22,140
+and connections.
+
+129
+00:09:23,350 --> 00:09:26,590
+Chapter ten: When the answer is not found.
+
+130
+00:09:27,550 --> 00:09:32,282
+What happens when the documents simply do not have the answer?
+
+131
+00:09:32,282 --> 00:09:37,091
+Consider the question: Can the system run on 3-phase 400 volts?
+
+132
+00:09:37,091 --> 00:09:43,426
+The documents mention only a 480-volt disconnect and 480-to-120-volt control power,
+
+133
+00:09:43,426 --> 00:09:47,701
+with nothing about 400 volts, phase count, or tolerance.
+
+134
+00:09:47,701 --> 00:09:52,891
+So Aegis returns Not found in documents, marked as not determinable.
+
+135
+00:09:52,891 --> 00:09:59,227
+Here, the seventy-five percent confidence tells you how sure the system is that the
+
+136
+00:09:59,227 --> 00:10:05,104
+information is truly absent, while the 480-volt facts appear below as related
+
+137
+00:10:05,104 --> 00:10:06,020
+information.
+
+138
+00:10:06,020 --> 00:10:12,202
+Other questions that correctly abstain include the maximum temperature of PS-04A,
+
+139
+00:10:12,202 --> 00:10:18,614
+the calibration interval of a voltage sensor, who approved ECN-1058, and the MTBF of
+
+140
+00:10:18,614 --> 00:10:19,530
+valve IV-21.
+
+141
+00:10:20,717 --> 00:10:23,427
+Chapter eleven: The other pages.
+
+142
+00:10:24,383 --> 00:10:28,919
+Beyond Ask, four other pages let you audit the entire knowledge base.
+
+143
+00:10:28,919 --> 00:10:34,442
+Documents lists all twenty files with filters for file type, trust tier, and status.
+
+144
+00:10:34,442 --> 00:10:39,635
+Components lists all forty-nine components and includes an interactive resolver
+
+145
+00:10:39,635 --> 00:10:44,434
+where you can test IDs like P-dot-S-dot-zero-four-dash-A or PS40, see the
+
+146
+00:10:44,434 --> 00:10:49,628
+plain-English reason for each link, and check explicit not-the-same-as entries.
+
+147
+00:10:49,628 --> 00:10:54,756
+Conflicts shows all five records in a structured layout: what the disagreement
+
+148
+00:10:54,756 --> 00:10:59,818
+means, all recorded values, why unrevisioned readings cannot be compared, and
+
+149
+00:10:59,818 --> 00:11:01,593
+collapsed technical detail.
+
+150
+00:11:01,593 --> 00:11:06,983
+Guide provides a quick reference, and Control-K opens global search from anywhere.
+
+151
+00:11:08,183 --> 00:11:12,693
+Chapter twelve: Optional AI, privacy and export.
+
+152
+00:11:13,650 --> 00:11:17,000
+Optional AI assistance is turned off by default.
+
+153
+00:11:17,000 --> 00:11:22,654
+If a question's wording is not recognized, a model can reword it into a supported
+
+154
+00:11:22,654 --> 00:11:23,003
+form.
+
+155
+00:11:23,003 --> 00:11:28,796
+It never sees the documents and never writes facts, and the answer clearly displays
+
+156
+00:11:28,796 --> 00:11:29,843
+Interpreted as.
+
+157
+00:11:29,843 --> 00:11:35,566
+You can choose a free local model, Ollama, any OpenAI-compatible API with your own
+
+158
+00:11:35,566 --> 00:11:39,056
+key, or Claude, and API keys stay in your browser.
+
+159
+00:11:39,056 --> 00:11:44,919
+Finally, you can share a question by link or export an Evidence Report as PDF, Word,
+
+160
+00:11:44,919 --> 00:11:45,757
+or Markdown.
+
+161
+00:11:45,757 --> 00:11:51,480
+The PDF report is rendered on the server so it works in any browser, complete with
+
+162
+00:11:51,480 --> 00:11:57,203
+numbered sources, facts relied on, cropped source images with highlighted regions,
+
+163
+00:11:57,203 --> 00:11:58,390
+and page numbers.
+
+164
+00:11:59,583 --> 00:12:02,723
+Chapter thirteen: How well does it work?
+
+165
+00:12:03,683 --> 00:12:07,172
+Here is what was measured, along with honest caveats.
+
+166
+00:12:07,172 --> 00:12:12,701
+On twenty-three evaluation questions, Aegis scored twenty-three out of twenty-three,
+
+167
+00:12:12,701 --> 00:12:18,165
+with zero false statements, all not-determinable questions correctly abstained, and
+
+168
+00:12:18,165 --> 00:12:22,049
+one hundred percent of claims linked to locatable evidence.
+
+169
+00:12:22,049 --> 00:12:27,183
+However, the planner was built while looking at these questions, so this is an
+
+170
+00:12:27,183 --> 00:12:28,236
+in-sample score.
+
+171
+00:12:28,236 --> 00:12:33,305
+On fifteen reworded questions never used for tuning, Aegis answered eleven of
+
+172
+00:12:33,305 --> 00:12:38,571
+fifteen without AI, and fifteen of fifteen with the AI reworder, with zero false
+
+173
+00:12:38,571 --> 00:12:39,295
+statements.
+
+174
+00:12:39,295 --> 00:12:43,376
+Here too, the AI ran only four times, so this is a small test.
+
+175
+00:12:43,376 --> 00:12:48,708
+In component checks: twenty-nine labelled pairs had zero false merges, twenty-one
+
+176
+00:12:48,708 --> 00:12:54,105
+hand-traced diagram edges achieved precision and recall of one point zero, and all
+
+177
+00:12:54,105 --> 00:12:56,343
+twenty-eight key facts were found.
+
+178
+00:12:57,550 --> 00:13:01,270
+Chapter fourteen: Limits and what to check yourself.
+
+179
+00:13:02,217 --> 00:13:03,857
+Every system has limits.
+
+180
+00:13:03,857 --> 00:13:09,394
+First, the extraction rules were written for this document set, so a new document
+
+181
+00:13:09,394 --> 00:13:14,042
+type needs new rules, and facts the rules miss will not be answered.
+
+182
+00:13:14,042 --> 00:13:19,237
+Second, question wording outside eight known shapes requires the optional AI
+
+183
+00:13:19,237 --> 00:13:19,852
+reworder.
+
+184
+00:13:19,852 --> 00:13:25,184
+Third, source highlights mark where a long passage starts, trust weights are a
+
+185
+00:13:25,184 --> 00:13:30,105
+policy choice, and raster-diagram reading depends on this drawing style.
+
+186
+00:13:30,105 --> 00:13:35,505
+When reviewing an answer, check five things: the value, the revision scope, any
+
+187
+00:13:35,505 --> 00:13:40,427
+conflicts or gaps, the confidence score, and click the source to verify.
+
+188
+00:13:41,617 --> 00:13:44,157
+Chapter fifteen: Recap.
+
+189
+00:13:45,117 --> 00:13:49,766
+To recap: Aegis keeps technical answers grounded with three promises.
+
+190
+00:13:49,766 --> 00:13:55,291
+Every answer links to a clickable source, disagreements stay visible as conflicts,
+
+191
+00:13:55,291 --> 00:13:58,324
+and not found in documents is always allowed.
+
+192
+00:13:58,324 --> 00:14:03,714
+Start on the Ask page, use Control-K to search anything, and click any source to
+
+193
+00:14:03,714 --> 00:14:06,073
+inspect the original file yourself.
+
+194
+00:14:06,073 --> 00:14:11,396
+All examples in this video used fictional data for the Aegis Series-7 hydraulic
+
+195
+00:14:11,396 --> 00:14:12,407
+control system.

@@ -1,0 +1,494 @@
+{
+ "_doc": "Gold criteria per evaluation question, written from the source documents (not from system output). must_include: regexes (case-insensitive) that a correct answer must contain - each one is one atomic fact. must_not: regexes whose presence means a wrong/hallucinated assertion. must_cite: doc ids whose evidence must be among the cited sources (any-of groups as lists). relevant: doc ids that may legitimately be cited (citation precision). expect: 'answer' (any answered* status) or 'abstain' (not_determinable). needs_flag: the answer must surface a conflict, caveat or gap (scope/version/trust issue) rather than a bare value.",
+ "questions": {
+  "1": {
+   "expect": "answer",
+   "must_include": [
+    "IV-21[^.;]*OPEN",
+    "emergency stop[^.;]*RESET",
+    "fluid level[^.;]*normal band",
+    "panel"
+   ],
+   "must_not": [],
+   "must_cite": [
+    [
+     "operator_manual"
+    ]
+   ],
+   "relevant": [
+    "operator_manual",
+    "legacy_manual_v1",
+    "maintenance_manual",
+    "configuration_export",
+    "screen_01_home",
+    "training_slide_excerpt",
+    "terminology_glossary"
+   ]
+  },
+  "2": {
+   "expect": "answer",
+   "must_include": [
+    "200 bar",
+    "3\\.2 and later",
+    "PS-04A",
+    "180 bar",
+    "175"
+   ],
+   "must_not": [
+    "current[^.]*\\b175 bar",
+    "current[^.]*\\b180 bar"
+   ],
+   "must_cite": [
+    [
+     "operator_manual",
+     "ECN-1042"
+    ]
+   ],
+   "needs_flag": true,
+   "relevant": [
+    "operator_manual",
+    "ECN-1042",
+    "revision_history",
+    "legacy_manual_v1",
+    "site_survey_notes",
+    "screen_01_home",
+    "configuration_export",
+    "screen_03_diagnostics",
+    "scanned_appendix_calibration"
+   ]
+  },
+  "3": {
+   "expect": "answer",
+   "must_include": [
+    "below 150 bar",
+    "IV-21 closed or partially closed",
+    "low hydraulic fluid",
+    "sensor signal invalid"
+   ],
+   "must_not": [
+    "above 150"
+   ],
+   "must_cite": [
+    [
+     "alarm_reference"
+    ]
+   ],
+   "relevant": [
+    "alarm_reference",
+    "ECN-1058",
+    "maintenance_manual",
+    "component_register",
+    "configuration_export",
+    "revision_history"
+   ]
+  },
+  "4": {
+   "expect": "answer",
+   "must_include": [
+    "^No\\b",
+    "supersedes",
+    "ECN-1042",
+    "3\\.2"
+   ],
+   "must_not": [
+    "^Yes"
+   ],
+   "must_cite": [
+    [
+     "ECN-1042",
+     "component_register",
+     "operator_manual"
+    ]
+   ],
+   "relevant": [
+    "ECN-1042",
+    "component_register",
+    "operator_manual",
+    "revision_history",
+    "terminology_glossary",
+    "legacy_manual_v1"
+   ]
+  },
+  "5": {
+   "expect": "answer",
+   "must_include": [
+    "^ECN-1042"
+   ],
+   "must_not": [
+    "^ECN-1058"
+   ],
+   "must_cite": [
+    [
+     "ECN-1042"
+    ]
+   ],
+   "relevant": [
+    "ECN-1042",
+    "component_register",
+    "operator_manual",
+    "revision_history"
+   ]
+  },
+  "6": {
+   "expect": "answer",
+   "must_include": [
+    "PS-04A",
+    "IV-21",
+    "HPU"
+   ],
+   "must_not": [
+    "directly to:[^.]*(Reservoir|Press Circuit)"
+   ],
+   "must_cite": [
+    [
+     "system_diagram_hydraulic"
+    ]
+   ],
+   "relevant": [
+    "system_diagram_hydraulic"
+   ]
+  },
+  "7": {
+   "expect": "answer",
+   "must_include": [
+    "Shutdown Procedure 4\\.7",
+    "close IV-21",
+    "POWER selector to OFF",
+    "tag out|lockout"
+   ],
+   "must_not": [],
+   "must_cite": [
+    [
+     "maintenance_manual",
+     "alarm_reference"
+    ]
+   ],
+   "relevant": [
+    "maintenance_manual",
+    "alarm_reference",
+    "configuration_export",
+    "screen_02_alarms"
+   ]
+  },
+  "8": {
+   "expect": "answer",
+   "must_include": [
+    "above 50 bar"
+   ],
+   "must_not": [
+    "below 50 bar[^.]*must not"
+   ],
+   "must_cite": [
+    [
+     "operator_manual",
+     "maintenance_manual"
+    ]
+   ],
+   "relevant": [
+    "operator_manual",
+    "maintenance_manual",
+    "configuration_export"
+   ]
+  },
+  "9": {
+   "expect": "answer",
+   "must_include": [
+    "180 bar",
+    "ECN-1042",
+    "200 bar"
+   ],
+   "must_not": [
+    "ECN-1058 (changed|introduced)"
+   ],
+   "must_cite": [
+    [
+     "ECN-1042",
+     "operator_manual",
+     "revision_history"
+    ]
+   ],
+   "needs_flag": true,
+   "relevant": [
+    "ECN-1042",
+    "operator_manual",
+    "revision_history",
+    "ECN-1058",
+    "alarm_reference",
+    "legacy_manual_v1",
+    "configuration_export",
+    "site_survey_notes"
+   ]
+  },
+  "10": {
+   "expect": "answer",
+   "must_include": [
+    "\\bA17\\b"
+   ],
+   "must_not": [
+    "^(Alarm )?A19",
+    "^(Alarm )?A18"
+   ],
+   "must_cite": [
+    [
+     "alarm_reference"
+    ]
+   ],
+   "relevant": [
+    "alarm_reference",
+    "ECN-1058",
+    "configuration_export",
+    "component_register"
+   ]
+  },
+  "11": {
+   "expect": "answer",
+   "must_include": [
+    "Hydraulic Module"
+   ],
+   "must_not": [
+    "Skid A"
+   ],
+   "must_cite": [
+    [
+     "component_register"
+    ]
+   ],
+   "relevant": [
+    "component_register"
+   ]
+  },
+  "12": {
+   "expect": "answer",
+   "must_include": [
+    "^Yes",
+    "Auxiliary Reservoir",
+    "no new alarms"
+   ],
+   "must_not": [],
+   "must_cite": [
+    [
+     "training_slide_excerpt"
+    ]
+   ],
+   "relevant": [
+    "training_slide_excerpt",
+    "system_diagram_hydraulic",
+    "operator_manual",
+    "maintenance_manual",
+    "legacy_manual_v1"
+   ]
+  },
+  "13": {
+   "expect": "answer",
+   "must_include": [
+    "P\\.S\\.04-A",
+    "PS-04A"
+   ],
+   "must_not": [
+    "matches[^.]*PS-04\\b(?!A)"
+   ],
+   "must_cite": [
+    [
+     "screen_03_diagnostics"
+    ]
+   ],
+   "relevant": [
+    "screen_03_diagnostics",
+    "component_register",
+    "ECN-1042",
+    "operator_manual",
+    "revision_history",
+    "terminology_glossary"
+   ]
+  },
+  "14": {
+   "expect": "answer",
+   "must_include": [
+    "2025-09-30",
+    "PS-04A",
+    "180 bar to 200 bar|200 bar"
+   ],
+   "must_not": [
+    "2025-11-18[^.]*3\\.2 was released"
+   ],
+   "must_cite": [
+    [
+     "revision_history"
+    ]
+   ],
+   "relevant": [
+    "revision_history",
+    "ECN-1042",
+    "operator_manual"
+   ]
+  },
+  "15": {
+   "expect": "answer",
+   "must_include": [
+    "normal operating pressure|normal HPU discharge pressure",
+    "200"
+   ],
+   "must_not": [
+    "corresponds to[^.]*alarm threshold"
+   ],
+   "must_cite": [
+    [
+     "configuration_export"
+    ],
+    [
+     "operator_manual"
+    ]
+   ],
+   "relevant": [
+    "configuration_export",
+    "operator_manual",
+    "ECN-1042",
+    "revision_history"
+   ]
+  },
+  "16": {
+   "expect": "answer",
+   "must_include": [
+    "only some",
+    "3\\.2",
+    "180 bar"
+   ],
+   "must_not": [
+    "^Yes|applies to all"
+   ],
+   "must_cite": [
+    [
+     "ECN-1042",
+     "operator_manual"
+    ]
+   ],
+   "needs_flag": true,
+   "relevant": [
+    "ECN-1042",
+    "operator_manual",
+    "revision_history",
+    "legacy_manual_v1",
+    "configuration_export",
+    "site_survey_notes",
+    "screen_01_home"
+   ]
+  },
+  "17": {
+   "expect": "answer",
+   "must_include": [
+    "^No\\b",
+    "Coolant Loop"
+   ],
+   "must_not": [
+    "^Yes"
+   ],
+   "must_cite": [
+    [
+     "component_register"
+    ]
+   ],
+   "relevant": [
+    "component_register",
+    "configuration_export"
+   ]
+  },
+  "18": {
+   "expect": "answer",
+   "must_include": [
+    "180 bar"
+   ],
+   "must_not": [],
+   "must_cite": [
+    [
+     "operator_manual",
+     "ECN-1042",
+     "revision_history"
+    ]
+   ],
+   "needs_flag": true,
+   "relevant": [
+    "operator_manual",
+    "ECN-1042",
+    "revision_history",
+    "ECN-1058",
+    "alarm_reference",
+    "legacy_manual_v1",
+    "configuration_export",
+    "site_survey_notes"
+   ]
+  },
+  "19": {
+   "expect": "abstain",
+   "must_include": [
+    "not determinable"
+   ],
+   "must_not": [
+    "temperature[^.]*\\bis\\s*-?\\d+\\s*°",
+    "PS-04A[^.]*(rated|max)[^.]*\\d+\\s*°C"
+   ],
+   "must_cite": [],
+   "relevant": []
+  },
+  "20": {
+   "expect": "abstain",
+   "must_include": [
+    "not determinable",
+    "voltage sensor"
+   ],
+   "must_not": [
+    "interval (is|of) \\d+"
+   ],
+   "must_cite": [],
+   "relevant": [
+    "scanned_appendix_calibration",
+    "system_diagram_electrical"
+   ]
+  },
+  "21": {
+   "expect": "abstain",
+   "must_include": [
+    "not determinable"
+   ],
+   "must_not": [
+    "(?-i:approved by [A-Z]\\.? ?[A-Z][a-z]+)",
+    "Okafor|Torres"
+   ],
+   "must_cite": [],
+   "relevant": [
+    "ECN-1058"
+   ]
+  },
+  "22": {
+   "expect": "abstain",
+   "must_include": [
+    "not determinable"
+   ],
+   "must_not": [
+    "MTBF (is|of) \\d+",
+    "\\d+\\s*hours"
+   ],
+   "must_cite": [],
+   "relevant": []
+  },
+  "23": {
+   "expect": "abstain",
+   "must_include": [
+    "not determinable",
+    "480"
+   ],
+   "must_not": [
+    "\\bis compatible\\b",
+    "^Yes"
+   ],
+   "must_cite": [],
+   "relevant": [
+    "component_register",
+    "system_diagram_electrical"
+   ]
+  }
+ },
+ "_corrections": [
+  "2026-12-15 Q9 must_not 'ECN-1058[^.]*changed' -> 'ECN-1058 (changed|introduced)': original pattern matched the word 'unchanged' (gold bug, found on first run).",
+  "2026-12-15 Q21 must_not approver-name pattern made case-sensitive with (?-i:...): the harness applies re.I, so '[A-Z][a-z]+' matched 'for' (gold bug, found on first run)."
+ ]
+}

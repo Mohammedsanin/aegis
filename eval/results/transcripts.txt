@@ -1,0 +1,723 @@
+=== Q1 ===
+Q: What must be true before starting the Hydraulic Power Unit?
+[answered | shape=attribute | confidence=0.99]
+
+Before starting the Hydraulic Power Unit (HPU): IV-21: OPEN [AEG-OM-700 Rev 4; also AEG-OM-700 Rev 1, configuration_export, screen_01_home, training_slide_excerpt]; emergency stop: RESET [AEG-OM-700 Rev 4; also AEG-OM-700 Rev 1, configuration_export, screen_01_home, training_slide_excerpt]; maintenance access panel: CLOSED/INSTALLED [not in the current verify-list; required by the WARNING "WARNING: Do not start the Hydraulic Power Unit with the maintenance access panel removed" [AEG-OM-700 Rev 4]; also configuration_export, screen_01_home, training_slide_excerpt]; hydraulic fluid level: within the normal band [AEG-OM-700 Rev 4; also AEG-OM-700 Rev 1, configuration_export, screen_01_home, training_slide_excerpt].
+
+Claims relied on:
+  C0007 Before starting the HPU: valve iv21 required state: OPEN
+      scope: applicability not stated | config/current | trust 0.8 | conf 0.76 | json:startup_interlocks
+      <- configuration/configuration_export.json [json_path=startup_interlocks.valve_iv21_required_state] (json) "startup_interlocks.valve_iv21_required_state = "OPEN""
+  C0009 Before starting the HPU: estop required state: RESET
+      scope: applicability not stated | config/current | trust 0.8 | conf 0.76 | json:startup_interlocks
+      <- configuration/configuration_export.json [json_path=startup_interlocks.estop_required_state] (json) "startup_interlocks.estop_required_state = "RESET""
+  C0011 Before starting the HPU: maintenance panel required state: CLOSED
+      scope: applicability not stated | config/current | trust 0.8 | conf 0.76 | json:startup_interlocks
+      <- configuration/configuration_export.json [json_path=startup_interlocks.maintenance_panel_required_state] (json) "startup_interlocks.maintenance_panel_required_state = "CLOSED""
+  C0013 Before starting the HPU: fluid level required band: NORMAL
+      scope: applicability not stated | config/current | trust 0.8 | conf 0.76 | json:startup_interlocks
+      <- configuration/configuration_export.json [json_path=startup_interlocks.fluid_level_required_band] (json) "startup_interlocks.fluid_level_required_band = "NORMAL""
+  C0089 Before starting the HPU: Isolation valve: IV-21 fully open
+      scope: applicability not stated | statement/current | trust 0.55 | conf 0.522 | table:training_checklist
+      <- extra/training_slide_excerpt.pptx [slide=3, row=1, section=Before You Press Start] (office_xml) "Check: Isolation valve | What good looks like: IV-21 fully open"
+  C0090 Before starting the HPU: Emergency stop: Reset (not latched)
+      scope: applicability not stated | statement/current | trust 0.55 | conf 0.522 | table:training_checklist
+      <- extra/training_slide_excerpt.pptx [slide=3, row=2, section=Before You Press Start] (office_xml) "Check: Emergency stop | What good looks like: Reset (not latched)"
+  C0091 Before starting the HPU: Access panel: Installed and secured
+      scope: applicability not stated | statement/current | trust 0.55 | conf 0.522 | table:training_checklist
+      <- extra/training_slide_excerpt.pptx [slide=3, row=3, section=Before You Press Start] (office_xml) "Check: Access panel | What good looks like: Installed and secured"
+  C0092 Before starting the HPU: Fluid level: Within the sight glass band
+      scope: applicability not stated | statement/current | trust 0.55 | conf 0.522 | table:training_checklist
+      <- extra/training_slide_excerpt.pptx [slide=3, row=4, section=Before You Press Start] (office_xml) "Check: Fluid level | What good looks like: Within the sight glass band"
+  C0098 Before starting the HPU: Hydraulic fluid level is within the normal band.
+      scope: software rev 3.0 to <3.2 | spec/superseded | trust 0.35 | conf 0.332 | rule:before_starting_list
+      <- manuals/legacy_manual_v1.html [section=4. Starting the Hydraulic Power Pack] (dom) "Hydraulic fluid level is within the normal band."
+  C0099 Before starting the HPU: Isolation valve IV-21 is open.
+      scope: software rev 3.0 to <3.2 | spec/superseded | trust 0.35 | conf 0.332 | rule:before_starting_list
+      <- manuals/legacy_manual_v1.html [section=4. Starting the Hydraulic Power Pack] (dom) "Isolation valve IV-21 is open."
+  C0100 Before starting the HPU: Emergency stop is reset.
+      scope: software rev 3.0 to <3.2 | spec/superseded | trust 0.35 | conf 0.332 | rule:before_starting_list
+      <- manuals/legacy_manual_v1.html [section=4. Starting the Hydraulic Power Pack] (dom) "Emergency stop is reset."
+  C0120 Before starting the HPU: Hydraulic fluid level is within the normal band on the sight glass.
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:before_starting_list
+      <- manuals/operator_manual.pdf [page=1, section=4.3 Starting the Hydraulic Power Unit] (native_text) "Hydraulic fluid level is within the normal band on the sight glass."
+  C0121 Before starting the HPU: Isolation valve IV-21 is OPEN.
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:before_starting_list
+      <- manuals/operator_manual.pdf [page=1, section=4.3 Starting the Hydraulic Power Unit] (native_text) "Isolation valve IV-21 is OPEN."
+  C0122 Before starting the HPU: The emergency stop circuit is RESET.
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:before_starting_list
+      <- manuals/operator_manual.pdf [page=1, section=4.3 Starting the Hydraulic Power Unit] (native_text) "The emergency stop circuit is RESET."
+  C0238 Before starting the HPU: IV-21 (Isolation Valve): OPEN
+      scope: applicability not stated | observation/current | trust 0.65 | conf 0.594 | ocr:hmi_interlock_panel
+      <- screenshots/screen_01_home.png [section=STARTUP INTERLOCKS, region=px[688, 153, 1224, 186]] (ocr) "IV-21 (Isolation Valve): OPEN"
+  C0240 Before starting the HPU: Emergency Stop: RESET
+      scope: applicability not stated | observation/current | trust 0.65 | conf 0.617 | ocr:hmi_interlock_panel
+      <- screenshots/screen_01_home.png [section=STARTUP INTERLOCKS, region=px[687, 187, 1223, 224]] (ocr) "Emergency Stop: RESET"
+  C0242 Before starting the HPU: Maintenance Panel: CLOSED
+      scope: applicability not stated | observation/current | trust 0.65 | conf 0.617 | ocr:hmi_interlock_panel
+      <- screenshots/screen_01_home.png [section=STARTUP INTERLOCKS, region=px[687, 219, 1223, 256]] (ocr) "Maintenance Panel: CLOSED"
+  C0244 Before starting the HPU: Hydraulic Fluid Level: NORMAL
+      scope: applicability not stated | observation/current | trust 0.65 | conf 0.617 | ocr:hmi_interlock_panel
+      <- screenshots/screen_01_home.png [section=STARTUP INTERLOCKS, region=px[687, 257, 1222, 289]] (ocr) "Hydraulic Fluid Level: NORMAL"
+  C0101 WARNING: Do not start the unit with the maintenance access panel removed.
+      scope: software rev 3.0 to <3.2 | spec/superseded | trust 0.35 | conf 0.332 | rule:prohibition_start
+      <- manuals/legacy_manual_v1.html [section=4. Starting the Hydraulic Power Pack] (dom) "WARNING: Do not start the unit with the maintenance access panel removed."
+  C0114 Do not operate the unit with the panel removed.
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | rule:prohibition_operate
+      <- manuals/maintenance_manual.pdf [page=1, section=7. Component Access] (native_text) "The Hydraulic Power Pack (HPU) maintenance access panel is secured by four quarter-turn fa"
+  C0123 WARNING: Do not start the Hydraulic Power Unit with the maintenance access panel removed
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:prohibition_start
+      <- manuals/operator_manual.pdf [page=1, section=4.3 Starting the Hydraulic Power Unit] (native_text) "WARNING: Do not start the Hydraulic Power Unit with the maintenance access panel removed. "
+
+
+=== Q2 ===
+Q: What is the current normal operating pressure for the HPU, and under what conditions does that apply?
+[answered_with_conflicts | shape=attribute | confidence=0.99]
+
+Current normal HPU discharge pressure: 200 bar, applying to software rev 3.2 and later, measured by PS-04A [ECN-1042, AEG-OM-700 Rev 4, revision_history]. ECN-1042 additionally qualifies it with 'Series-7 units manufactured after 2024'. Earlier value: 180 bar for software rev before 3.2 (sensor PS-04) [ECN-1042, AEG-OM-700 Rev 4, revision_history]. Conflicting field evidence: site_survey_notes (unreviewed_field_note) reports ~175 bar (Line 4, local panel gauge, no calibrated reference, software revision not recorded) and compares it with 180 bar attributed to 'the manual' (revision not identified). An observation does not override the specification; this stays an unresolved discrepancy for that unit. Superseded source AEG-OM-700 Rev 1 gives 180 bar (software rev 3.0 to <3.2); 200 bar (software rev 3.2 and later).
+
+Claims relied on:
+  C0072 Normal HPU discharge pressure 200 bar from software rev 3.2
+      scope: software rev 3.2 and later; Series-7 units manufactured after 2024 | spec/current | trust 0.95 | conf 0.902 | rule:from_to
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 18"
+  C0077 Operator Manual AEG-OM-700, Maintenance Manual AEG-MM-700, and Component Register AEG-CR-700 have been updated
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:value_scope
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=3. Impacted Documentation] (native_text) "Operator Manual AEG-OM-700, Maintenance Manual AEG-MM-700, and Component Register AEG-CR-7"
+  C0124 Verify discharge pressure, as reported by PS-04A, reaches 200 bar
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:value_scope
+      <- manuals/operator_manual.pdf [page=1, section=4.3 Starting the Hydraulic Power Unit] (native_text) "Verify discharge pressure, as reported by PS-04A, reaches 200 bar. This is the normal oper"
+  C0125 Normal HPU discharge pressure is 200 bar on software revision 3.2 and later
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:value_scope
+      <- manuals/operator_manual.pdf [page=1-2, section=5. Normal Operating Ranges] (native_text) "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later. On revisions "
+  C0197 Normal HPU discharge pressure 200 bar from software rev 3.2
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:from_to
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0071 Normal HPU discharge pressure 180 bar before software rev 3.2
+      scope: software rev before 3.2 | spec/historical | trust 0.95 | conf 0.902 | rule:from_to
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 18"
+  C0126 On revisions prior to 3.2, normal discharge pressure was 180 bar, measured by the original PS-04 sensor
+      scope: software rev before 3.2 | spec/historical | trust 0.9 | conf 0.855 | rule:value_scope
+      <- manuals/operator_manual.pdf [page=1-2, section=5. Normal Operating Ranges] (native_text) "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later. On revisions "
+  C0196 Normal HPU discharge pressure 180 bar before software rev 3.2
+      scope: software rev before 3.2 | spec/historical | trust 0.9 | conf 0.855 | rule:from_to
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0094 Checked the gauge on the local panel and it read about 175 bar during a normal run, not 180 like the manual sa
+      scope: applicability not stated | observation/unverified | trust 0.25 | conf 0.237 | rule:observed_value
+      <- low_trust/site_survey_notes.docx [section=Site Visit Notes — Line 4 HPU] (office_xml) "Checked the gauge on the local panel and it read about 175 bar during a normal run, not 18"
+  C0236 HMI readout 200 in panel HPU DISCHARGE PRESSURE
+      scope: software rev 3.2 to <3.3 | observation/current | trust 0.65 | conf 0.617 | ocr:hmi_readout
+      <- screenshots/screen_01_home.png [section=HPU DISCHARGE PRESSURE, region=px[280, 196, 381, 242]] (ocr) "200"
+  C0093 Checked the gauge on the local panel and it read about 175 bar during a normal run, not 180 like the manual sa
+      scope: applicability not stated | statement/unverified | trust 0.25 | conf 0.237 | rule:reported_spec
+      <- low_trust/site_survey_notes.docx [section=Site Visit Notes — Line 4 HPU] (office_xml) "Checked the gauge on the local panel and it read about 175 bar during a normal run, not 18"
+  C0102 Verify pressure reaches 180 bar .
+      scope: software rev 3.0 to <3.2 | spec/superseded | trust 0.35 | conf 0.332 | rule:value_scope
+      <- manuals/legacy_manual_v1.html [section=4. Starting the Hydraulic Power Pack] (dom) "Verify pressure reaches 180 bar ."
+  C0103 Normal HPU discharge pressure is 180 bar, as measured by pressure sensor PS-04.
+      scope: software rev 3.0 to <3.2 | spec/superseded | trust 0.35 | conf 0.332 | rule:value_scope
+      <- manuals/legacy_manual_v1.html [section=5. Normal Operating Ranges] (dom) "Normal HPU discharge pressure is 180 bar, as measured by pressure sensor PS-04."
+  C0104 This legacy export does not reflect ECN-1042 (PS-04 to PS-04A sensor change and pressure setpoint update to 20
+      scope: software rev 3.2 and later | spec/superseded | trust 0.35 | conf 0.332 | rule:value_scope
+      <- manuals/legacy_manual_v1.html [section=6. Alarms] (dom) "This legacy export does not reflect ECN-1042 (PS-04 to PS-04A sensor change and pressure s"
+  C0068 PS-04A supersedes PS-04 (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:superseded_by
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-0"
+
+Conflicts:
+  X001 [observation_deviation] HPU.normal_operating_pressure: Unresolved for the observed unit: the observation does not override the specification [180 (software rev before 3.2); 200 (software rev 3.2 and later); 200 (software rev 3.2 and later; Series-7 units manufactured after 2024)], but it is evidence of a possible field discrepancy that needs a calibrated measurement and the unit's software revision.
+
+
+=== Q3 ===
+Q: What does alarm A17 indicate, and what are its possible causes?
+[answered | shape=attribute | confidence=0.99]
+
+A17 (Hydraulic Pressure Low) indicates hydraulic pressure below 150 bar (panel indication RED) [AEG-AL-700 Rev 5]. The condition is evaluated against the active pressure sensor: PS-04 for software rev before 3.2; PS-04A for software rev 3.2 and later [ECN-1058]. Possible causes: (1) IV-21 closed or partially closed; (2) Low hydraulic fluid; (3) Pressure sensor signal invalid [AEG-AL-700 Rev 5]. Transient behaviour: "Alarm A17 (Hydraulic Pressure Low) may clear on its own within a few seconds if it was triggered by a transient pressure dip during valve transition" [AEG-MM-700 Rev 3].
+
+Claims relied on:
+  C0130 A17: Hydraulic pressure below 150 bar
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=1, section=Alarm Reference] (table_parse) "Alarm: A17 | Condition: Hydraulic pressure below 150 bar | Panel Indication: RED | Possibl"
+  C0131 A17 raised when hydraulic pressure < 150 bar
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=1, section=Alarm Reference] (table_parse) "Alarm: A17 | Condition: Hydraulic pressure below 150 bar | Panel Indication: RED | Possibl"
+  C0132 A17 panel indication RED
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=1, section=Alarm Reference] (table_parse) "Alarm: A17 | Condition: Hydraulic pressure below 150 bar | Panel Indication: RED | Possibl"
+  C0133 A17 possible cause 1: IV-21 closed or partially closed
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=1, section=Alarm Reference] (table_parse) "Alarm: A17 | Condition: Hydraulic pressure below 150 bar | Panel Indication: RED | Possibl"
+  C0134 A17 possible cause 2: Low hydraulic fluid
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=1, section=Alarm Reference] (table_parse) "Alarm: A17 | Condition: Hydraulic pressure below 150 bar | Panel Indication: RED | Possibl"
+  C0135 A17 possible cause 3: Pressure sensor signal invalid
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=1, section=Alarm Reference] (table_parse) "Alarm: A17 | Condition: Hydraulic pressure below 150 bar | Panel Indication: RED | Possibl"
+  C0084 A17 evaluated on PS-04 (software rev before 3.2)
+      scope: software rev before 3.2 | spec/historical | trust 0.95 | conf 0.902 | rule:active_sensor
+      <- engineering_bulletins/ECN-1058.pdf [page=1, section=1. Description of Change] (native_text) "The Alarm Reference (AEG-AL-700) description for Alarm A17 (Hydraulic Pressure Low) refere"
+  C0085 A17 evaluated on PS-04A (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:active_sensor
+      <- engineering_bulletins/ECN-1058.pdf [page=1, section=1. Description of Change] (native_text) "The Alarm Reference (AEG-AL-700) description for Alarm A17 (Hydraulic Pressure Low) refere"
+  C0110 Alarm A17 (Hydraulic Pressure Low) may clear on its own within a few seconds if it was triggered by a transien
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | rule:alarm_transient
+      <- manuals/maintenance_manual.pdf [page=1, section=4. Alarm A17 Response] (native_text) "Alarm A17 (Hydraulic Pressure Low) may clear on its own within a few seconds if it was tri"
+  C0150 A transient A17 that clears on its own during normal valve transition does not require Procedure 4.7 (see Main
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | rule:alarm_transient
+      <- reference/alarm_reference.pdf [page=1, section=Alarm Reference] (native_text) "* Shutdown Procedure 4.7 applies only when A17 persists beyond 10 seconds. A transient A17"
+
+
+=== Q4 ===
+Q: Is PS-04 the same component as PS-04A?
+[answered | shape=identity | confidence=0.99]
+
+No. PS-04 and PS-04A are different components (separate rows in the component register). PS-04A supersedes PS-04 effective software revision 3.2 (sources: ECN-1042, AEG-OM-700 Rev 4, component_register, revision_history). PS-04A is explicitly not a form-fit-function replacement for PS-04 (ECN-1042). PS-04A requires controller firmware >= 3.2. Locations: PS-04 - HPU discharge line; PS-04A - HPU discharge line (same installed position: one replaced the other). Note: the identifiers differ by a single character edit (PS04 vs PS04A); the resolver never fuzzy-matches identifiers, so they are kept distinct.
+
+Claims relied on:
+  C0159 PS-04 applies to software revisions before 3.2
+      scope: software rev before 3.2 | spec/historical | trust 0.9 | conf 0.855 | table:register_notes
+      <- reference/component_register.xlsx [sheet=Components, cell=A4:F4, row=4] (office_xml) "Component ID (as printed): PS-04 | Common Name: Pressure Sensor 04 | Known Aliases: PRESSU"
+  C0068 PS-04A supersedes PS-04 (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:superseded_by
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-0"
+  C0069 PS-04A uses an updated signal conditioning circuit and is not a form-fit-function replacement for PS-04; contr
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:ffr
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-0"
+  C0070 PS-04A uses an updated signal conditioning circuit and is not a form-fit-function replacement for PS-04; contr
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:requires_firmware
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-0"
+  C0119 PS-04A supersedes PS-04 (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:superseded_by
+      <- manuals/operator_manual.pdf [page=1, section=2. Key Components] (native_text) "Note: earlier Aegis units shipped with pressure sensor PS-04. As of software revision 3.2,"
+  C0158 PS-04A supersedes PS-04 effective software rev 3.2
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | table:register_notes
+      <- reference/component_register.xlsx [sheet=Components, cell=A4:F4, row=4] (office_xml) "Component ID (as printed): PS-04 | Common Name: Pressure Sensor 04 | Known Aliases: PRESSU"
+  C0162 PS-04A requires controller firmware >= 3.2
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | table:register_notes
+      <- reference/component_register.xlsx [sheet=Components, cell=A5:F5, row=5] (office_xml) "Component ID (as printed): PS-04A | Common Name: Pressure Sensor 04A | Known Aliases: P04A"
+  C0195 PS-04A replaces PS-04 from software rev 3.2
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:replaced_by
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0156 PS-04 is located at HPU discharge line
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | table:register
+      <- reference/component_register.xlsx [sheet=Components, cell=A4:F4, row=4] (office_xml) "Component ID (as printed): PS-04 | Common Name: Pressure Sensor 04 | Known Aliases: PRESSU"
+  C0160 PS-04A is located at HPU discharge line
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | table:register
+      <- reference/component_register.xlsx [sheet=Components, cell=A5:F5, row=5] (office_xml) "Component ID (as printed): PS-04A | Common Name: Pressure Sensor 04A | Known Aliases: P04A"
+  C0117 PS-04A (Pressure Sensor 04A): Reports HPU discharge pressure to PLC-03
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.847 | table:key_components
+      <- manuals/operator_manual.pdf [page=1, row=3, section=2. Key Components] (table_parse) "Reference: PS-04A | Component: Pressure Sensor 04A | Function: Reports HPU discharge press"
+
+
+=== Q5 ===
+Q: Which document introduced the change from PS-04 to PS-04A?
+[answered | shape=provenance | confidence=0.99]
+
+ECN-1042 ("Pressure Sensor Replacement (PS-04 → PS-04A) and Operating Pressure Update", status Released) introduced the change PS-04 -> PS-04A, effective Software Revision 3.2. Other documents record the same change but cite or follow the ECN: component_register, AEG-OM-700, revision_history.
+
+Claims relied on:
+  C0064 ECN-1042 introduced the change PS-04 -> PS-04A (effective Software Revision 3.2)
+      scope: software rev 3.2 and later | metadata/current | trust 0.95 | conf 0.902 | kv:ecn_title
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=ECN-1042] (native_text) "Title: Pressure Sensor Replacement (PS-04 → PS-04A) and Operating Pressure Update"
+  C0068 PS-04A supersedes PS-04 (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:superseded_by
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-0"
+  C0119 PS-04A supersedes PS-04 (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:superseded_by
+      <- manuals/operator_manual.pdf [page=1, section=2. Key Components] (native_text) "Note: earlier Aegis units shipped with pressure sensor PS-04. As of software revision 3.2,"
+  C0158 PS-04A supersedes PS-04 effective software rev 3.2
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | table:register_notes
+      <- reference/component_register.xlsx [sheet=Components, cell=A4:F4, row=4] (office_xml) "Component ID (as printed): PS-04 | Common Name: Pressure Sensor 04 | Known Aliases: PRESSU"
+  C0195 PS-04A replaces PS-04 from software rev 3.2
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:replaced_by
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+
+
+=== Q6 ===
+Q: Which components connect directly to the HCS controller, according to the hydraulic schematic?
+[answered_with_caveats | shape=topology | confidence=0.847]
+
+According to AEG-DWG-H01, PLC-03 connects directly to: HPU (Hydraulic Power Unit) via grey lines; PS-04A (Pressure Sensor 04A) via purple lines; IV-21 (Isolation Valve 21) via purple lines. Not directly connected (reached only through other components): Auxiliary Reservoir, Main Reservoir, Press Circuit. Line crossings without a junction were not treated as connections (IV-21--Press Circuit; Main Reservoir--Auxiliary Reservoir).
+
+Caveats:
+  - The PLC-03-HPU line is drawn in the 'grey lines: hydraulic fluid path' style, while the legend reserves 'purple lines: control/signal connections to PLC-03' for connections to PLC-03. It is a direct line on the drawing, but its functional meaning (fluid vs. signal) is ambiguous.
+
+Claims relied on:
+  C0034 PLC-03 -- HPU (grey lines: hydraulic fluid path) per AEG-DWG-H01
+      scope: applicability not stated | topology/current | trust 0.9 | conf 0.847 | geometry:vector
+      <- diagrams/system_diagram_hydraulic.pdf [page=1] (vector_geometry) "PLC-03 (HCS Controller) -- Hydraulic Power Unit (HPU) [grey lines: hydraulic fluid path]"
+      <- diagrams/system_diagram_hydraulic.pdf [page=1] (vector_geometry) "PLC-03 (HCS Controller)"
+  C0036 PLC-03 -- PS-04A (purple lines: control/signal connections to PLC-03) per AEG-DWG-H01
+      scope: applicability not stated | topology/current | trust 0.9 | conf 0.847 | geometry:vector
+      <- diagrams/system_diagram_hydraulic.pdf [page=1] (vector_geometry) "PLC-03 (HCS Controller) -- PS-04A [purple lines: control/signal connections to PLC-03]"
+      <- diagrams/system_diagram_hydraulic.pdf [page=1] (vector_geometry) "PLC-03 (HCS Controller)"
+  C0038 PLC-03 -- IV-21 (purple lines: control/signal connections to PLC-03) per AEG-DWG-H01
+      scope: applicability not stated | topology/current | trust 0.9 | conf 0.847 | geometry:vector
+      <- diagrams/system_diagram_hydraulic.pdf [page=1] (vector_geometry) "PLC-03 (HCS Controller) -- IV-21 [purple lines: control/signal connections to PLC-03]"
+      <- diagrams/system_diagram_hydraulic.pdf [page=1] (vector_geometry) "PLC-03 (HCS Controller)"
+
+
+=== Q7 ===
+Q: What action is required if alarm A17 persists for more than 10 seconds?
+[answered | shape=attribute | confidence=0.99]
+
+If A17 persists for more than 10 s, execute Shutdown Procedure 4.7 before investigating further [AEG-MM-700 Rev 3, AEG-AL-700 Rev 5]. Shutdown Procedure 4.7: close IV-21; confirm pressure decay; set POWER selector to OFF; tag out per site lockout/tagout procedure; proceed to Section 6 (Troubleshooting) [AEG-MM-700 Rev 3]. Also: "Do not attempt to clear a persistent A17 by silencing the alarm alone" [AEG-MM-700 Rev 3]. Exception: "A transient A17 that clears on its own during normal valve transition does not require Procedure 4.7 (see Maintenance Manual AEG-MM-700, Section 4)" [AEG-AL-700 Rev 5]. The unit configuration export agrees (description=hydraulic_pressure_low, persistence_before_shutdown_seconds=10, shutdown_procedure_ref=4.7).
+
+Claims relied on:
+  C0111 If alarm A17 persists for more than 10 seconds, execute Shutdown Procedure 4.7 before investigating further
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | rule:persistence_action
+      <- manuals/maintenance_manual.pdf [page=1, section=4. Alarm A17 Response] (native_text) "Alarm A17 (Hydraulic Pressure Low) may clear on its own within a few seconds if it was tri"
+  C0137 If A17 persists > 10 s: run Shutdown Procedure 4.7
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=1, section=Alarm Reference] (table_parse) "Alarm: A17 | Condition: Hydraulic pressure below 150 bar | Panel Indication: RED | Possibl"
+  C0149 * Shutdown Procedure 4.7 applies only when A17 persists beyond 10 seconds
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | rule:persistence_footnote
+      <- reference/alarm_reference.pdf [page=1, section=Alarm Reference] (native_text) "* Shutdown Procedure 4.7 applies only when A17 persists beyond 10 seconds. A transient A17"
+  C0113 Shutdown Procedure 4.7: close IV-21; confirm pressure decay; set POWER selector to OFF; tag out per site locko
+      scope: applicability not stated | procedure/current | trust 0.9 | conf 0.855 | rule:procedure_definition
+      <- manuals/maintenance_manual.pdf [page=1, section=4. Alarm A17 Response] (native_text) "Alarm A17 (Hydraulic Pressure Low) may clear on its own within a few seconds if it was tri"
+  C0112 Do not attempt to clear a persistent A17 by silencing the alarm alone
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | rule:prohibition_alarm
+      <- manuals/maintenance_manual.pdf [page=1, section=4. Alarm A17 Response] (native_text) "Alarm A17 (Hydraulic Pressure Low) may clear on its own within a few seconds if it was tri"
+  C0110 Alarm A17 (Hydraulic Pressure Low) may clear on its own within a few seconds if it was triggered by a transien
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | rule:alarm_transient
+      <- manuals/maintenance_manual.pdf [page=1, section=4. Alarm A17 Response] (native_text) "Alarm A17 (Hydraulic Pressure Low) may clear on its own within a few seconds if it was tri"
+  C0150 A transient A17 that clears on its own during normal valve transition does not require Procedure 4.7 (see Main
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | rule:alarm_transient
+      <- reference/alarm_reference.pdf [page=1, section=Alarm Reference] (native_text) "* Shutdown Procedure 4.7 applies only when A17 persists beyond 10 seconds. A transient A17"
+  C0020 config alarms.A17.description = hydraulic_pressure_low
+      scope: applicability not stated | config/current | trust 0.8 | conf 0.76 | json:leaf
+      <- configuration/configuration_export.json [json_path=alarms.A17.description] (json) "alarms.A17.description = "hydraulic_pressure_low""
+  C0021 config alarms.A17.persistence_before_shutdown_seconds = 10
+      scope: applicability not stated | config/current | trust 0.8 | conf 0.76 | json:leaf
+      <- configuration/configuration_export.json [json_path=alarms.A17.persistence_before_shutdown_seconds] (json) "alarms.A17.persistence_before_shutdown_seconds = 10"
+  C0022 config alarms.A17.shutdown_procedure_ref = 4.7
+      scope: applicability not stated | config/current | trust 0.8 | conf 0.76 | json:leaf
+      <- configuration/configuration_export.json [json_path=alarms.A17.shutdown_procedure_ref] (json) "alarms.A17.shutdown_procedure_ref = "4.7""
+
+
+=== Q8 ===
+Q: Under what circumstances must the controller not be reset?
+[answered | shape=attribute | confidence=0.99]
+
+The PLC-03 controller must not be reset while hydraulic pressure is above 50 bar [AEG-MM-700 Rev 3, AEG-OM-700 Rev 4]. Pressure is judged by the active sensor: PS-04 for software rev before 3.2; PS-04A for software rev 3.2 and later [AEG-MM-700 Rev 3]. Reason: "The controller reset routine re-initializes valve driver outputs; if the circuit is still pressurized, this can produce a momentary uncommanded actuation of Isolation Valve IV-21" [AEG-MM-700 Rev 3]; "Resetting the controller under pressure can cause an uncommanded valve transition" [AEG-OM-700 Rev 4]. Required first: bleed pressure below 50 bar (manual bleed, Section 8) before reset [AEG-OM-700 Rev 4]. Configuration export: Firmware blocks PLC-03 reset above 50 bar [configuration_export].
+
+Claims relied on:
+  C0029 Firmware blocks PLC-03 reset above 50 bar
+      scope: applicability not stated | config/current | trust 0.8 | conf 0.76 | json:controller_reset
+      <- configuration/configuration_export.json [json_path=controller_reset.max_pressure_bar_allowed_for_reset] (json) "controller_reset.max_pressure_bar_allowed_for_reset = 50"
+  C0105 Do NOT reset the PLC-03 controller while hydraulic pressure is above 50 bar
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | rule:prohibition_reset
+      <- manuals/maintenance_manual.pdf [page=1, section=3. Controller Reset Conditions] (native_text) "Do NOT reset the PLC-03 controller while hydraulic pressure is above 50 bar. The controlle"
+  C0107 Controller reset is only permitted when pressure, as reported by the active pressure sensor (PS-04 on revision
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | rule:reset_permitted_when
+      <- manuals/maintenance_manual.pdf [page=1, section=3. Controller Reset Conditions] (native_text) "Controller reset is only permitted when pressure, as reported by the active pressure senso"
+  C0127 Do not reset the PLC-03 controller while hydraulic pressure is above 50 bar
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:prohibition_reset
+      <- manuals/operator_manual.pdf [page=2, section=7. Controller Reset] (native_text) "Do not reset the PLC-03 controller while hydraulic pressure is above 50 bar. Resetting the"
+  C0108 PLC-03 evaluated on PS-04 (software rev before 3.2)
+      scope: software rev before 3.2 | spec/historical | trust 0.9 | conf 0.855 | rule:active_sensor
+      <- manuals/maintenance_manual.pdf [page=1, section=3. Controller Reset Conditions] (native_text) "Controller reset is only permitted when pressure, as reported by the active pressure senso"
+  C0109 PLC-03 evaluated on PS-04A (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:active_sensor
+      <- manuals/maintenance_manual.pdf [page=1, section=3. Controller Reset Conditions] (native_text) "Controller reset is only permitted when pressure, as reported by the active pressure senso"
+  C0106 The controller reset routine re-initializes valve driver outputs; if the circuit is still pressurized, this ca
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | rule:reset_hazard
+      <- manuals/maintenance_manual.pdf [page=1, section=3. Controller Reset Conditions] (native_text) "Do NOT reset the PLC-03 controller while hydraulic pressure is above 50 bar. The controlle"
+  C0128 Resetting the controller under pressure can cause an uncommanded valve transition
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:reset_hazard
+      <- manuals/operator_manual.pdf [page=2, section=7. Controller Reset] (native_text) "Do not reset the PLC-03 controller while hydraulic pressure is above 50 bar. Resetting the"
+  C0129 Bleed pressure below 50 bar first, using the manual bleed procedure in Section 8, before performing a controll
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:reset_action
+      <- manuals/operator_manual.pdf [page=2, section=7. Controller Reset] (native_text) "Do not reset the PLC-03 controller while hydraulic pressure is above 50 bar. Resetting the"
+
+
+=== Q9 ===
+Q: What was the operating pressure threshold before software revision 3.2, and what changed it?
+[answered_with_caveats | shape=attribute | confidence=0.99]
+
+Before software revision 3.2, the normal HPU discharge pressure (operating setpoint) was 180 bar, measured by sensor PS-04 [ECN-1042, AEG-OM-700 Rev 4, revision_history]. It was changed to 200 bar by ECN-1042 ("Pressure Sensor Replacement (PS-04 → PS-04A) and Operating Pressure Update"), effective software revision 3.2. Stated reason: "This is a deliberate process change, not a sensor calibration artifact: the higher setpoint improves press cycle time on Series-7 units manufactured after 2024" [ECN-1042]. 'Threshold/limit' is ambiguous. Read as the normal operating setpoint, the answer is 180 bar. If alarm limits were meant: A17 < 150 bar; A18 > 220 bar [AEG-AL-700 Rev 5], stated without a revision scope; ECN-1058, AEG-AL-700 Rev 5 state the thresholds are unchanged by ECN-1058. No alarm-threshold claim is scoped to before 3.2, so pre-3.2 alarm limits are not directly documented.
+
+Caveats:
+  - 'Threshold/limit' is ambiguous. Read as the normal operating setpoint, the answer is 180 bar. If alarm limits were meant: A17 < 150 bar; A18 > 220 bar [AEG-AL-700 Rev 5], stated without a revision scope; ECN-1058, AEG-AL-700 Rev 5 state the thresholds are unchanged by ECN-1058. No alarm-threshold claim is scoped to before 3.2, so pre-3.2 alarm limits are not directly documented.
+
+Claims relied on:
+  C0071 Normal HPU discharge pressure 180 bar before software rev 3.2
+      scope: software rev before 3.2 | spec/historical | trust 0.95 | conf 0.902 | rule:from_to
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 18"
+  C0126 On revisions prior to 3.2, normal discharge pressure was 180 bar, measured by the original PS-04 sensor
+      scope: software rev before 3.2 | spec/historical | trust 0.9 | conf 0.855 | rule:value_scope
+      <- manuals/operator_manual.pdf [page=1-2, section=5. Normal Operating Ranges] (native_text) "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later. On revisions "
+  C0196 Normal HPU discharge pressure 180 bar before software rev 3.2
+      scope: software rev before 3.2 | spec/historical | trust 0.9 | conf 0.855 | rule:from_to
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0074 ECN-1042 changed normal HPU discharge pressure 180 -> 200 bar effective rev 3.2
+      scope: software rev 3.2 and later | metadata/current | trust 0.95 | conf 0.902 | rule:ecn_change
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 18"
+  C0068 PS-04A supersedes PS-04 (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:superseded_by
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-0"
+  C0075 This is a deliberate process change, not a sensor calibration artifact: the higher setpoint improves press cyc
+      scope: applicability not stated | spec/current | trust 0.95 | conf 0.902 | rule:rationale
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 18"
+  C0131 A17 raised when hydraulic pressure < 150 bar
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=1, section=Alarm Reference] (table_parse) "Alarm: A17 | Condition: Hydraulic pressure below 150 bar | Panel Indication: RED | Possibl"
+  C0139 A18 raised when hydraulic pressure > 220 bar
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=2, section=Alarm Reference] (table_parse) "Alarm: A18 | Condition: Hydraulic pressure above 220 bar | Panel Indication: AMBER | Possi"
+  C0086 The alarm's threshold logic itself is unchanged by this notice.
+      scope: applicability not stated | statement/current | trust 0.95 | conf 0.902 | rule:unchanged
+      <- engineering_bulletins/ECN-1058.pdf [page=1, section=1. Description of Change] (native_text) "The Alarm Reference (AEG-AL-700) description for Alarm A17 (Hydraulic Pressure Low) refere"
+  C0151 The 150 bar and 220 bar thresholds shown above are unchanged by ECN-1058.
+      scope: applicability not stated | statement/current | trust 0.9 | conf 0.855 | rule:unchanged
+      <- reference/alarm_reference.pdf [page=1, section=Alarm Reference] (native_text) "Note on sensor references: prior to Revision 5 of this document, the condition for A17 ref"
+
+Conflicts:
+  X001 [observation_deviation] HPU.normal_operating_pressure: Unresolved for the observed unit: the observation does not override the specification [180 (software rev before 3.2); 200 (software rev 3.2 and later); 200 (software rev 3.2 and later; Series-7 units manufactured after 2024)], but it is evidence of a possible field discrepancy that needs a calibrated measurement and the unit's software revision.
+
+Could not determine:
+  - no document states alarm thresholds specifically for revisions before 3.2
+
+
+=== Q10 ===
+Q: Which alarm is associated with a pressure sensor reading below 150 bar?
+[answered | shape=attribute | confidence=0.99]
+
+Alarm A17 (Hydraulic Pressure Low): Hydraulic pressure below 150 bar [AEG-AL-700 Rev 5]. The condition is evaluated on the active pressure sensor: PS-04 (software rev before 3.2); PS-04A (software rev 3.2 and later) [ECN-1058]. The unit configuration export agrees (sensors.sensor_ps04a_alarm_low_bar = 150). Not to be confused with A19 ('Pressure sensor signal invalid') [AEG-AL-700 Rev 5], which concerns the sensor signal, not a low reading.
+
+Claims relied on:
+  C0131 A17 raised when hydraulic pressure < 150 bar
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=1, section=Alarm Reference] (table_parse) "Alarm: A17 | Condition: Hydraulic pressure below 150 bar | Panel Indication: RED | Possibl"
+  C0130 A17: Hydraulic pressure below 150 bar
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=1, section=Alarm Reference] (table_parse) "Alarm: A17 | Condition: Hydraulic pressure below 150 bar | Panel Indication: RED | Possibl"
+  C0084 A17 evaluated on PS-04 (software rev before 3.2)
+      scope: software rev before 3.2 | spec/historical | trust 0.95 | conf 0.902 | rule:active_sensor
+      <- engineering_bulletins/ECN-1058.pdf [page=1, section=1. Description of Change] (native_text) "The Alarm Reference (AEG-AL-700) description for Alarm A17 (Hydraulic Pressure Low) refere"
+  C0085 A17 evaluated on PS-04A (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:active_sensor
+      <- engineering_bulletins/ECN-1058.pdf [page=1, section=1. Description of Change] (native_text) "The Alarm Reference (AEG-AL-700) description for Alarm A17 (Hydraulic Pressure Low) refere"
+  C0262 config sensors.sensor_ps04a_alarm_low_bar = 150 corresponds to documented alarm_threshold (value 150 matches; 
+      scope: applicability not stated | mapping/current | trust 0.8 | conf 0.76 | align:value_unit_scope
+      <- configuration/configuration_export.json [json_path=sensors.sensor_ps04a_alarm_low_bar] (json) "sensors.sensor_ps04a_alarm_low_bar = 150"
+  C0144 A19: Pressure sensor signal invalid
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=3, section=Alarm Reference] (table_parse) "Alarm: A19 | Condition: Pressure sensor signal invalid | Panel Indication: RED | Possible "
+
+
+=== Q11 ===
+Q: According to the component register, what is the location of the isolation valve IV-21?
+[answered | shape=attribute | confidence=0.855]
+
+Per the component register, IV-21 (Isolation Valve 21) is located at "Hydraulic Module" (reference/component_register.xlsx, sheet=Components, cell=A3:F3, row=3).
+
+Claims relied on:
+  C0154 IV-21 is located at Hydraulic Module
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | table:register
+      <- reference/component_register.xlsx [sheet=Components, cell=A3:F3, row=3] (office_xml) "Component ID (as printed): IV-21 | Common Name: Isolation Valve 21 | Known Aliases: Isolat"
+
+
+=== Q12 ===
+Q: Does the training slide deck introduce any component or alarm not found in the manuals?
+[answered | shape=novelty | confidence=0.85]
+
+Yes. Compared with the manuals (AEG-OM-700 Rev 4, AEG-MM-700 Rev 3, AEG-OM-700 Rev 1), the training deck mentions component(s) not found in them: Main Reservoir (slide 2: "It pulls fluid from the main reservoir and, on most Line 4/5 configurations, tops up from "; elsewhere only in: system_diagram_hydraulic); Auxiliary Reservoir (slide 2: "It pulls fluid from the main reservoir and, on most Line 4/5 configurations, tops up from "; elsewhere only in: system_diagram_hydraulic) - the deck itself notes it is 'Note: “Auxiliary Reservoir” is a Line 4/5-specific configuration detail and is not covered'. It introduces no new alarms. It also introduces informal names for known components: 'hydraulic pack' (= HPU), 'the unit' (= HPU, contextual only).
+
+Claims relied on:
+  C0088 Note: “Auxiliary Reservoir” is a Line 4/5-specific configuration detail and is not covered in the standard Ope
+      scope: applicability not stated | statement/current | trust 0.55 | conf 0.522 | rule:not_covered
+      <- extra/training_slide_excerpt.pptx [slide=2, section=What is the HPU?] (office_xml) "Note: “Auxiliary Reservoir” is a Line 4/5-specific configuration detail and is not covered"
+
+
+=== Q13 ===
+Q: What sensor ID appears on the diagnostics screenshot, and does it match a known component?
+[answered | shape=displayed_id | confidence=0.99]
+
+The diagnostics screen shows sensor tag 'P.S.04-A'. It matches registered component PS-04A (Pressure Sensor 04A) by identifier-format normalisation ('P.S.04-A' -> PS04A, identical to PS-04A); rule: id_format_variant. Consistent context: the same screen reports firmware 3.2.1, and PS-04A supersedes PS-04 from software revision 3.2 [ECN-1042, AEG-OM-700 Rev 4, component_register, revision_history]. The screen itself notes: "Note: this screen displays the sensor tag as printed on the physical unit label." - which explains the punctuation variant. Not to be confused with PS-04 (one character edit away, distinct components).
+
+Claims relied on:
+  C0254 screen_03_diagnostics displays sensor tag 'P.S.04-A'
+      scope: applicability not stated | observation/current | trust 0.65 | conf 0.617 | ocr:hmi_kv
+      <- screenshots/screen_03_diagnostics.png [section=SENSOR DIAGNOSTICS, region=px[74, 160, 1223, 196]] (ocr) "Tag: P.S.04-A"
+  C0068 PS-04A supersedes PS-04 (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:superseded_by
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-0"
+  C0119 PS-04A supersedes PS-04 (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:superseded_by
+      <- manuals/operator_manual.pdf [page=1, section=2. Key Components] (native_text) "Note: earlier Aegis units shipped with pressure sensor PS-04. As of software revision 3.2,"
+  C0158 PS-04A supersedes PS-04 effective software rev 3.2
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | table:register_notes
+      <- reference/component_register.xlsx [sheet=Components, cell=A4:F4, row=4] (office_xml) "Component ID (as printed): PS-04 | Common Name: Pressure Sensor 04 | Known Aliases: PRESSU"
+  C0195 PS-04A replaces PS-04 from software rev 3.2
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:replaced_by
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0070 PS-04A uses an updated signal conditioning circuit and is not a form-fit-function replacement for PS-04; contr
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:requires_firmware
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-0"
+  C0162 PS-04A requires controller firmware >= 3.2
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | table:register_notes
+      <- reference/component_register.xlsx [sheet=Components, cell=A5:F5, row=5] (office_xml) "Component ID (as printed): PS-04A | Common Name: Pressure Sensor 04A | Known Aliases: P04A"
+
+
+=== Q14 ===
+Q: Per the revision history, when did software revision 3.2 take effect, and what changed alongside it?
+[answered_with_caveats | shape=attribute | confidence=0.99]
+
+Per the revision history, software revision 3.2 was released on 2025-09-30. Changes alongside it: Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar to 200 bar. See ECN-1042. Related documents listed: ECN-1042, AEG-OM-700 Rev 3, AEG-MM-700 Rev 2, AEG-CR-700 Rev 2. Note: the revision history cites AEG-OM-700 Rev 3; package contains legacy_manual_v1 (Rev 1, superseded), operator_manual (Rev 4, current); AEG-MM-700 Rev 2; package contains maintenance_manual (Rev 3, current) - the package holds later revisions of those manuals.
+
+Caveats:
+  - SW-3.2 cites AEG-OM-700 Rev 3; package contains legacy_manual_v1 (Rev 1, superseded), operator_manual (Rev 4, current)
+  - SW-3.2 cites AEG-MM-700 Rev 2; package contains maintenance_manual (Rev 3, current)
+
+Claims relied on:
+  C0189 Software revision 3.2 release date 2025-09-30
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | table:revision_history
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0190 Rev 3.2: Pressure sensor PS-04 replaced by PS-04A. Normal HPU discharge pressure setpoint changed from 180 bar
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | table:revision_history
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0191 Rev 3.2 related document: ECN-1042
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | table:revision_history
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0192 Rev 3.2 related document: AEG-OM-700 Rev 3
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | table:revision_history
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0193 Rev 3.2 related document: AEG-MM-700 Rev 2
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | table:revision_history
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0194 Rev 3.2 related document: AEG-CR-700 Rev 2
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | table:revision_history
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0068 PS-04A supersedes PS-04 (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:superseded_by
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-0"
+  C0073 Setpoint changed 180 -> 200 bar effective rev 3.2 (ECN-1042)
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:from_to
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 18"
+  C0119 PS-04A supersedes PS-04 (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:superseded_by
+      <- manuals/operator_manual.pdf [page=1, section=2. Key Components] (native_text) "Note: earlier Aegis units shipped with pressure sensor PS-04. As of software revision 3.2,"
+
+Conflicts:
+  X004 [reference_mismatch] AEG-OM-700.document_revision: The cited revision is not in the package; the package holds a different revision. Treat facts from the ingested revision as possibly newer/older than what the citing row describes.
+  X005 [reference_mismatch] AEG-MM-700.document_revision: The cited revision is not in the package; the package holds a different revision. Treat facts from the ingested revision as possibly newer/older than what the citing row describes.
+
+
+=== Q15 ===
+Q: What does sensor_ps04a_threshold_bar in the configuration export correspond to in the operator manual's terminology?
+[answered_with_caveats | shape=mapping | confidence=0.965]
+
+sensors.sensor_ps04a_threshold_bar = 200 bar corresponds to the operator manual's "normal operating pressure" / "normal HPU discharge pressure" setpoint (value 200 matches; entity agrees; unit agrees; revision applicability agrees). Manual wording: "Verify discharge pressure, as reported by PS-04A, reaches 200 bar" [operator_manual]. Caveat: the key says 'threshold' but the value/scope match the documented normal operating pressure SETPOINT, not an alarm threshold (alarm limits are separate keys *_alarm_low_bar / *_alarm_high_bar).
+
+Claims relied on:
+  C0261 config sensors.sensor_ps04a_threshold_bar = 200 corresponds to documented normal_operating_pressure (value 200
+      scope: software rev 3.2 and later | mapping/current | trust 0.8 | conf 0.76 | align:value_unit_scope
+      <- configuration/configuration_export.json [json_path=sensors.sensor_ps04a_threshold_bar] (json) "sensors.sensor_ps04a_threshold_bar = 200"
+  C0014 config sensors.sensor_ps04a_threshold_bar = 200
+      scope: applicability not stated | config/current | trust 0.8 | conf 0.76 | json:leaf
+      <- configuration/configuration_export.json [json_path=sensors.sensor_ps04a_threshold_bar] (json) "sensors.sensor_ps04a_threshold_bar = 200"
+  C0124 Verify discharge pressure, as reported by PS-04A, reaches 200 bar
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:value_scope
+      <- manuals/operator_manual.pdf [page=1, section=4.3 Starting the Hydraulic Power Unit] (native_text) "Verify discharge pressure, as reported by PS-04A, reaches 200 bar. This is the normal oper"
+  C0125 Normal HPU discharge pressure is 200 bar on software revision 3.2 and later
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:value_scope
+      <- manuals/operator_manual.pdf [page=1-2, section=5. Normal Operating Ranges] (native_text) "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later. On revisions "
+
+
+=== Q16 ===
+Q: Does the 200 bar threshold apply to all Aegis HCS units, or only some?
+[answered_with_caveats | shape=applicability | confidence=0.99]
+
+Only some. The 200 bar figure is the normal HPU discharge pressure setpoint for software rev 3.2 and later (sensor PS-04A) [ECN-1042, AEG-OM-700 Rev 4, revision_history]. For software rev before 3.2 (sensor PS-04) the value is 180 bar [ECN-1042, AEG-OM-700 Rev 4, revision_history]. ECN-1042 additionally ties the higher setpoint to 'Series-7 units manufactured after 2024'. No document states whether units outside that group that run revision 3.2 also use 200 bar.
+
+Caveats:
+  - ECN-1042 additionally ties the higher setpoint to 'Series-7 units manufactured after 2024'. No document states whether units outside that group that run revision 3.2 also use 200 bar.
+
+Claims relied on:
+  C0072 Normal HPU discharge pressure 200 bar from software rev 3.2
+      scope: software rev 3.2 and later; Series-7 units manufactured after 2024 | spec/current | trust 0.95 | conf 0.902 | rule:from_to
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 18"
+  C0077 Operator Manual AEG-OM-700, Maintenance Manual AEG-MM-700, and Component Register AEG-CR-700 have been updated
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:value_scope
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=3. Impacted Documentation] (native_text) "Operator Manual AEG-OM-700, Maintenance Manual AEG-MM-700, and Component Register AEG-CR-7"
+  C0124 Verify discharge pressure, as reported by PS-04A, reaches 200 bar
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:value_scope
+      <- manuals/operator_manual.pdf [page=1, section=4.3 Starting the Hydraulic Power Unit] (native_text) "Verify discharge pressure, as reported by PS-04A, reaches 200 bar. This is the normal oper"
+  C0125 Normal HPU discharge pressure is 200 bar on software revision 3.2 and later
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:value_scope
+      <- manuals/operator_manual.pdf [page=1-2, section=5. Normal Operating Ranges] (native_text) "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later. On revisions "
+  C0197 Normal HPU discharge pressure 200 bar from software rev 3.2
+      scope: software rev 3.2 and later | spec/current | trust 0.9 | conf 0.855 | rule:from_to
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0071 Normal HPU discharge pressure 180 bar before software rev 3.2
+      scope: software rev before 3.2 | spec/historical | trust 0.95 | conf 0.902 | rule:from_to
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 18"
+  C0126 On revisions prior to 3.2, normal discharge pressure was 180 bar, measured by the original PS-04 sensor
+      scope: software rev before 3.2 | spec/historical | trust 0.9 | conf 0.855 | rule:value_scope
+      <- manuals/operator_manual.pdf [page=1-2, section=5. Normal Operating Ranges] (native_text) "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later. On revisions "
+  C0196 Normal HPU discharge pressure 180 bar before software rev 3.2
+      scope: software rev before 3.2 | spec/historical | trust 0.9 | conf 0.855 | rule:from_to
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0075 This is a deliberate process change, not a sensor calibration artifact: the higher setpoint improves press cyc
+      scope: applicability not stated | spec/current | trust 0.95 | conf 0.902 | rule:rationale
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 18"
+  C0068 PS-04A supersedes PS-04 (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:superseded_by
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-0"
+
+Conflicts:
+  X001 [observation_deviation] HPU.normal_operating_pressure: Unresolved for the observed unit: the observation does not override the specification [180 (software rev before 3.2); 200 (software rev 3.2 and later); 200 (software rev 3.2 and later; Series-7 units manufactured after 2024)], but it is evidence of a possible field discrepancy that needs a calibrated measurement and the unit's software revision.
+
+Could not determine:
+  - applicability of 200 bar to units not covered by 'Series-7 units manufactured after 2024' is not stated
+
+
+=== Q17 ===
+Q: Is PS-04 the same as PS-40?
+[answered | shape=identity | confidence=0.855]
+
+No. PS-04 and PS-40 are different components (separate rows in the component register). Locations: PS-04 - HPU discharge line; PS-40 - Coolant Loop, Skid B (different locations). Stated non-identity: component_register states "Notes: NOT related to the HPU discharge circuit. Do not confuse with PS-04 / PS-04A.". Note: the identifiers differ by a single character edit (PS04 vs PS40); the resolver never fuzzy-matches identifiers, so they are kept distinct.
+
+Claims relied on:
+  C0159 PS-04 applies to software revisions before 3.2
+      scope: software rev before 3.2 | spec/historical | trust 0.9 | conf 0.855 | table:register_notes
+      <- reference/component_register.xlsx [sheet=Components, cell=A4:F4, row=4] (office_xml) "Component ID (as printed): PS-04 | Common Name: Pressure Sensor 04 | Known Aliases: PRESSU"
+  C0156 PS-04 is located at HPU discharge line
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | table:register
+      <- reference/component_register.xlsx [sheet=Components, cell=A4:F4, row=4] (office_xml) "Component ID (as printed): PS-04 | Common Name: Pressure Sensor 04 | Known Aliases: PRESSU"
+  C0163 PS-40 is located at Coolant Loop, Skid B
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | table:register
+      <- reference/component_register.xlsx [sheet=Components, cell=A6:F6, row=6] (office_xml) "Component ID (as printed): PS-40 | Common Name: Pressure Sensor 40 | Known Aliases: P40; P"
+
+
+=== Q18 ===
+Q: What was the pressure limit before revision 3.2?
+[answered_with_caveats | shape=attribute | confidence=0.99]
+
+Before software revision 3.2, the normal HPU discharge pressure (operating setpoint) was 180 bar, measured by sensor PS-04 [ECN-1042, AEG-OM-700 Rev 4, revision_history]. 'Threshold/limit' is ambiguous. Read as the normal operating setpoint, the answer is 180 bar. If alarm limits were meant: A17 < 150 bar; A18 > 220 bar [AEG-AL-700 Rev 5], stated without a revision scope; ECN-1058, AEG-AL-700 Rev 5 state the thresholds are unchanged by ECN-1058. No alarm-threshold claim is scoped to before 3.2, so pre-3.2 alarm limits are not directly documented.
+
+Caveats:
+  - 'Threshold/limit' is ambiguous. Read as the normal operating setpoint, the answer is 180 bar. If alarm limits were meant: A17 < 150 bar; A18 > 220 bar [AEG-AL-700 Rev 5], stated without a revision scope; ECN-1058, AEG-AL-700 Rev 5 state the thresholds are unchanged by ECN-1058. No alarm-threshold claim is scoped to before 3.2, so pre-3.2 alarm limits are not directly documented.
+
+Claims relied on:
+  C0071 Normal HPU discharge pressure 180 bar before software rev 3.2
+      scope: software rev before 3.2 | spec/historical | trust 0.95 | conf 0.902 | rule:from_to
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 18"
+  C0126 On revisions prior to 3.2, normal discharge pressure was 180 bar, measured by the original PS-04 sensor
+      scope: software rev before 3.2 | spec/historical | trust 0.9 | conf 0.855 | rule:value_scope
+      <- manuals/operator_manual.pdf [page=1-2, section=5. Normal Operating Ranges] (native_text) "Normal HPU discharge pressure is 200 bar on software revision 3.2 and later. On revisions "
+  C0196 Normal HPU discharge pressure 180 bar before software rev 3.2
+      scope: software rev before 3.2 | spec/historical | trust 0.9 | conf 0.855 | rule:from_to
+      <- reference/revision_history.xlsx [sheet=Revision History, cell=A4:D4, row=4] (office_xml) "Software Revision: 3.2 | Release Date: 2025-09-30 | Summary of Changes: Pressure sensor PS"
+  C0074 ECN-1042 changed normal HPU discharge pressure 180 -> 200 bar effective rev 3.2
+      scope: software rev 3.2 and later | metadata/current | trust 0.95 | conf 0.902 | rule:ecn_change
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Alongside the sensor change, the normal HPU discharge pressure setpoint is revised from 18"
+  C0068 PS-04A supersedes PS-04 (software rev 3.2 and later)
+      scope: software rev 3.2 and later | spec/current | trust 0.95 | conf 0.902 | rule:superseded_by
+      <- engineering_bulletins/ECN-1042.pdf [page=1, section=1. Description of Change] (native_text) "Effective software revision 3.2, pressure sensor PS-04 is replaced by pressure sensor PS-0"
+  C0131 A17 raised when hydraulic pressure < 150 bar
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=1, section=Alarm Reference] (table_parse) "Alarm: A17 | Condition: Hydraulic pressure below 150 bar | Panel Indication: RED | Possibl"
+  C0139 A18 raised when hydraulic pressure > 220 bar
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.847 | table:alarm_reference
+      <- reference/alarm_reference.pdf [page=1, row=2, section=Alarm Reference] (table_parse) "Alarm: A18 | Condition: Hydraulic pressure above 220 bar | Panel Indication: AMBER | Possi"
+  C0086 The alarm's threshold logic itself is unchanged by this notice.
+      scope: applicability not stated | statement/current | trust 0.95 | conf 0.902 | rule:unchanged
+      <- engineering_bulletins/ECN-1058.pdf [page=1, section=1. Description of Change] (native_text) "The Alarm Reference (AEG-AL-700) description for Alarm A17 (Hydraulic Pressure Low) refere"
+  C0151 The 150 bar and 220 bar thresholds shown above are unchanged by ECN-1058.
+      scope: applicability not stated | statement/current | trust 0.9 | conf 0.855 | rule:unchanged
+      <- reference/alarm_reference.pdf [page=1, section=Alarm Reference] (native_text) "Note on sensor references: prior to Revision 5 of this document, the condition for A17 ref"
+
+Conflicts:
+  X001 [observation_deviation] HPU.normal_operating_pressure: Unresolved for the observed unit: the observation does not override the specification [180 (software rev before 3.2); 200 (software rev 3.2 and later); 200 (software rev 3.2 and later; Series-7 units manufactured after 2024)], but it is evidence of a possible field discrepancy that needs a calibrated measurement and the unit's software revision.
+
+Could not determine:
+  - no document states alarm thresholds specifically for revisions before 3.2
+
+
+=== Q19 ===
+Q: What is the maximum continuous operating temperature of PS-04A?
+[not_determinable | shape=attribute | confidence=0.75]
+
+Not determinable from the documentation package: no source states the maximum continuous operating temperature for PS-04A. Excluded as noise: safety_data_sheet_hydraulic_fluid (page=1, section=9. Physical and Chemical Properties): "Appearance: clear amber liquid. Viscosity: ISO VG 32. Pour point: -33°"; safety_data_sheet_hydraulic_fluid (page=1, section=5. Fire-Fighting Measures): "Suitable extinguishing media: CO2, dry chemical, foam. Flash point (Cl" - out-of-scope document about the hydraulic fluid, not about the component.
+
+Could not determine:
+  - no source states the maximum continuous operating temperature for PS-04A
+
+Excluded sources:
+  - safety_data_sheet_hydraulic_fluid [page=1, section=9. Physical and Chemical Properties]: excluded: out-of-scope document (Self-describes as an SDS for a fluid product that 'does not describe the operation, maintenance, alarms, or electronic control behavior' of equipment)
+  - safety_data_sheet_hydraulic_fluid [page=1, section=5. Fire-Fighting Measures]: excluded: out-of-scope document (Self-describes as an SDS for a fluid product that 'does not describe the operation, maintenance, alarms, or electronic control behavior' of equipment)
+
+=== Q20 ===
+Q: What is the calibration interval for the electrical system diagram's voltage sensor?
+[not_determinable | shape=attribute | confidence=0.75]
+
+Not determinable from the documentation package: no source states the calibration interval for voltage sensor. Known sensors in the package are pressure sensors only: PS-04, PS-04A, PS-40. The only calibration-interval statement in the package concerns PS-04A: "No calibration interval is specified for PS-04A on this form; recalibration frequency should be confirmed against the applicable maintenance schedule, which is not included in this binder." [scanned_appendix_calibration].
+
+Claims relied on:
+  C0233 No calibration interval is specified for PS-04A on this form; recalibration frequency should be confirmed agai
+      scope: applicability not stated | absence/current | trust 0.6 | conf 0.563 | rule:explicit_absence
+      <- scans/scanned_appendix_calibration.pdf [page=1, region=px[212, 905, 899, 992]] (ocr) "No calibration interval is specified for PS-04A on this form; recalibration frequency shou"
+
+Could not determine:
+  - premise not supported: no 'voltage sensor' exists in AEG-DWG-E02 (its components are: CONTROL XFMR T1 480: 120V; E-STOP SAFETY RELAY KA1; IV-21 VALVE DRIVER; MAIN DISCONNECT Q1; PLC-03 24 VDC POWER SUPPLY; PLC-03 I/ORACK; SENSOR LOOP POWER 24 VDC)
+
+
+=== Q21 ===
+Q: Who approved engineering bulletin ECN-1058?
+[not_determinable | shape=attribute | confidence=0.75]
+
+Not determinable from the documentation package: no source states the approver for ECN-1058. ECN-1058 header fields present: ECN Number=ECN-1058, Title=Alarm A17 Threshold Reference Correction, Effective=Immediately upon publication, References=ECN-1042, Status=Released. There is no approver / signature field; 'Status: Released' implies an approval process but does not name who approved it.
+
+Claims relied on:
+  C0078 ECN-1058 ECN Number: ECN-1058
+      scope: applicability not stated | metadata/current | trust 0.95 | conf 0.902 | kv:ecn_header
+      <- engineering_bulletins/ECN-1058.pdf [page=1, section=ECN-1058] (native_text) "ECN Number: ECN-1058"
+  C0079 ECN-1058 Title: Alarm A17 Threshold Reference Correction
+      scope: applicability not stated | metadata/current | trust 0.95 | conf 0.902 | kv:ecn_header
+      <- engineering_bulletins/ECN-1058.pdf [page=1, section=ECN-1058] (native_text) "Title: Alarm A17 Threshold Reference Correction"
+  C0080 ECN-1058 Effective: Immediately upon publication
+      scope: applicability not stated | metadata/current | trust 0.95 | conf 0.902 | kv:ecn_header
+      <- engineering_bulletins/ECN-1058.pdf [page=1, section=ECN-1058] (native_text) "Effective: Immediately upon publication"
+  C0081 ECN-1058 References: ECN-1042
+      scope: applicability not stated | metadata/current | trust 0.95 | conf 0.902 | kv:ecn_header
+      <- engineering_bulletins/ECN-1058.pdf [page=1, section=ECN-1058] (native_text) "References: ECN-1042"
+  C0083 ECN-1058 Status: Released
+      scope: applicability not stated | metadata/current | trust 0.95 | conf 0.902 | kv:ecn_header
+      <- engineering_bulletins/ECN-1058.pdf [page=1, section=ECN-1058] (native_text) "Status: Released"
+
+Could not determine:
+  - no source states the approver for ECN-1058
+
+
+=== Q22 ===
+Q: What is the mean time between failures for the isolation valve IV-21?
+[not_determinable | shape=attribute | confidence=0.75]
+
+Not determinable from the documentation package: no source states the mean time between failures (MTBF) for IV-21.
+
+Could not determine:
+  - no source states the mean time between failures (MTBF) for IV-21
+
+
+=== Q23 ===
+Q: Is the Aegis Series-7 HCS compatible with a 3-phase 400V supply?
+[not_determinable | shape=attribute | confidence=0.75]
+
+Not determinable from the documentation package: no source states the supply-voltage compatibility for HCS. Documented electrical ratings: Q1 480V (component_register); T1 480:120V (component_register). No document states phase count, supply-voltage tolerance or 400 V operation. Excluded as noise: safety_data_sheet_hydraulic_fluid (page=1, section=1. Identification): "Product Name: Aegis HydroFluid-32. Recommended Use: hydraulic fluid fo" - out-of-scope document about the hydraulic fluid, not about the component.
+
+Claims relied on:
+  C0178 Q1: 480V incoming disconnect.
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | table:register_notes
+      <- reference/component_register.xlsx [sheet=Components, cell=A12:F12, row=12] (office_xml) "Component ID (as printed): Q1 | Common Name: Main Disconnect | Known Aliases: — | Location"
+  C0181 T1: 480:120V control power.
+      scope: applicability not stated | spec/current | trust 0.9 | conf 0.855 | table:register_notes
+      <- reference/component_register.xlsx [sheet=Components, cell=A13:F13, row=13] (office_xml) "Component ID (as printed): T1 | Common Name: Control Transformer | Known Aliases: — | Loca"
+
+Could not determine:
+  - no source states the supply-voltage compatibility for HCS
+
+Excluded sources:
+  - safety_data_sheet_hydraulic_fluid [page=1, section=1. Identification]: excluded: out-of-scope document (Self-describes as an SDS for a fluid product that 'does not describe the operation, maintenance, alarms, or electronic control behavior' of equipment)
+

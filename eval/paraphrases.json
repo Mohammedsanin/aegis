@@ -1,0 +1,20 @@
+{
+ "_doc": "Held-out rephrasings of a subset of evaluation questions, written AFTER the planner was built and never used to tune it. They are scored against the gold of the original question (gold_id). Purpose: measure how brittle the rule-based question planner is.",
+ "items": [
+  {"gold_id": 1, "q": "Which checks have to pass before the HP unit can be started?"},
+  {"gold_id": 2, "q": "What pressure should the hydraulic unit normally run at today?"},
+  {"gold_id": 3, "q": "What could cause A17 and what condition does it signal?"},
+  {"gold_id": 4, "q": "Is PS-04A the same part as PS-04?"},
+  {"gold_id": 5, "q": "Which ECN introduced the change from PS-04 to PS-04A?"},
+  {"gold_id": 6, "q": "On the hydraulic schematic, what is PLC-03 connected to?"},
+  {"gold_id": 7, "q": "What should an operator do when A17 stays active longer than 10 seconds?"},
+  {"gold_id": 8, "q": "When is it unsafe to reset PLC-03?"},
+  {"gold_id": 10, "q": "Which alarm fires when hydraulic pressure drops below 150 bar?"},
+  {"gold_id": 11, "q": "Where is IV21 located according to the component register?"},
+  {"gold_id": 13, "q": "Which tag is shown on the diagnostics screen and which register component is it?"},
+  {"gold_id": 17, "q": "Is PS-40 the same component as PS-04?"},
+  {"gold_id": 19, "q": "What is the rated maximum temperature for pressure sensor PS-04A?"},
+  {"gold_id": 22, "q": "How reliable is IV-21 - what is its MTBF?"},
+  {"gold_id": 23, "q": "Can the HCS run on a 400 V three-phase supply?"}
+ ]
+}
